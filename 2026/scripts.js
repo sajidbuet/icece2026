@@ -376,7 +376,7 @@ spy();
 
   const announcementVersion = "2026-student-project-competition-v1";
   const announcements = [
-    "Student Project Showcasing and Competition: submit your project proposal by 28 November, 2026. See the Project Competition section for details.",
+    "Student Project Showcasing and Competition: proposal submission deadline extended to 03 December, 2026. See the Project Competition section for details.",
   ];
 
   if (announcementBar && announcementText && announcementTrack && announcementClose && announcementReopen && announcements.length) {
