@@ -4897,12 +4897,7 @@ a.speaker-card:focus-visible{
   transition: transform .2s var(--ease);
 }
 #speakers a.speaker-card:hover .speaker-card__more span{
-  transform: translate(2px, -2px);
-}
-#speakers .speaker-hint{
-  margin: 12px 0 0;
-  font-size: 14.5px;
-  color: var(--muted);
+  transform: translateX(3px);
 }
 
 /* =========================================================
