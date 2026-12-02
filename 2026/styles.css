@@ -5056,3 +5056,35 @@ a.speaker-card:focus-visible{
   .talk-pager{ grid-template-columns: 1fr; }
   .talk-pager__link--next{ grid-column: auto; }
 }
+
+/* Confirmed sponsors (platinum + gold only, three per tier).
+   The supplied logos are opaque on white, so the logo tile is white in both themes. */
+#sponsors .sponsor-grid--platinum,
+#sponsors .sponsor-grid--gold{
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#sponsors .sponsor-tier--platinum .sponsor-logo-wrap,
+#sponsors .sponsor-tier--gold .sponsor-logo-wrap{
+  background: #fff;
+  border-color: color-mix(in srgb, #000 8%, var(--line));
+}
+#sponsors .sponsor-tier--platinum .sponsor-card--xl .sponsor-logo-wrap{ min-height: 128px; }
+#sponsors .sponsor-tier--platinum .sponsor-card--xl img{ max-height: 88px; }
+@media (max-width: 560px){
+  #sponsors .sponsor-grid--platinum,
+  #sponsors .sponsor-grid--gold{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* odd card out spans the row instead of sitting alone on the left */
+  #sponsors .sponsor-grid--platinum > :last-child:nth-child(odd),
+  #sponsors .sponsor-grid--gold > :last-child:nth-child(odd){
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 7px);
+  }
+  #sponsors .sponsor-tier--platinum .sponsor-card--xl .sponsor-logo-wrap{ min-height: 96px; }
+  #sponsors .sponsor-tier--platinum .sponsor-card--xl img{ max-height: 64px; }
+}
+/* portrait logo (NWPGCL): allow more height so its wordmark stays legible */
+#sponsors .sponsor-logo-wrap img.sponsor-logo--tall{ max-height: 104px; }
+@media (max-width: 560px){ #sponsors .sponsor-logo-wrap img.sponsor-logo--tall{ max-height: 84px; } }
