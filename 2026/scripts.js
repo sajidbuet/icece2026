@@ -386,26 +386,139 @@ spy();
     let messageIndex = 0;
     let rotationTimer = null;
 
-    const renderAnnouncement = () => {
-      announcementText.textContent = announcements[messageIndex];
+    const announcementViewport = announcementTrack.parentElement;
+    const marqueeSpeed = 70; // px per second
+    const ease = "cubic-bezier(.2,.8,.2,1)";
+    let paused = false;
+    let marquee = null; // the running scroll animation (Web Animations API)
+    let step = 0; // bumped on every pause/resume so stale async steps bail out
 
-      if (!reduceAnnouncementMotion) {
-        announcementTrack.classList.remove("is-animating");
-        void announcementTrack.offsetWidth;
-        announcementTrack.classList.add("is-animating");
-      }
+    const setX = (x) => { announcementTrack.style.transform = `translateX(${x}px)`; };
+    const currentX = () => {
+      const t = getComputedStyle(announcementTrack).transform;
+      return t && t !== "none" ? new DOMMatrixReadOnly(t).m41 : 0;
+    };
+    const stopMarquee = () => {
+      if (marquee) { marquee.onfinish = null; marquee.cancel(); marquee = null; }
     };
 
-    const stopRotation = () => {
+    // Scroll from startX out past the left edge at a steady speed, then loop
+    // (in from the right edge) with the next message.
+    const runMarquee = (startX) => {
+      stopMarquee();
+      const from = announcementViewport.clientWidth;
+      const to = -announcementTrack.scrollWidth;
+      const x0 = startX === undefined ? from : startX;
+      setX(x0);
+      marquee = announcementTrack.animate(
+        [{ transform: `translateX(${x0}px)` }, { transform: `translateX(${to}px)` }],
+        { duration: Math.max(1500, ((x0 - to) / marqueeSpeed) * 1000), easing: "linear" }
+      );
+      marquee.onfinish = () => {
+        messageIndex = (messageIndex + 1) % announcements.length;
+        renderAnnouncement();
+      };
+    };
+
+    const renderAnnouncement = () => {
+      announcementText.textContent = announcements[messageIndex];
+      if (!reduceAnnouncementMotion && !paused) runMarquee();
+    };
+
+    // Animate the notice's height between one line and the full wrapped text.
+    const animateHeight = (fromH, toH, duration) => {
+      if (Math.abs(fromH - toH) < 1) return Promise.resolve();
+      return announcementViewport.animate(
+        [{ height: `${fromH}px` }, { height: `${toH}px` }],
+        { duration, easing: ease }
+      ).finished.catch(() => {});
+    };
+
+    // Hover / focus: ease the scrolling text to a stop at the left edge,
+    // then smoothly open the bar to show the whole notice.
+    const pauseTicker = async () => {
+      const my = ++step;
+      stopRotation();
+      if (reduceAnnouncementMotion) { announcementBar.classList.add("is-paused"); return; }
+
+      const x = currentX();
+      stopMarquee();
+      setX(x);
+      if (Math.abs(x) <= announcementViewport.clientWidth / 3) {
+        // Close to the start: glide the text to the left edge and let it settle.
+        const glide = announcementTrack.animate(
+          [{ transform: `translateX(${x}px)` }, { transform: "translateX(0px)" }],
+          { duration: Math.min(600, Math.max(280, Math.abs(x) * 1.2)), easing: ease }
+        );
+        setX(0);
+        await glide.finished.catch(() => {});
+      } else {
+        // Far from the start: a long slide would look odd, so fade out, reset, fade in.
+        const fadeOut = announcementTrack.animate(
+          [{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-out", fill: "forwards" }
+        );
+        await fadeOut.finished.catch(() => {});
+        if (my !== step) { fadeOut.cancel(); return; }
+        setX(0);
+        announcementTrack.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-in" });
+        fadeOut.cancel();
+      }
+      if (my !== step) return;
+
+      const oneLine = announcementViewport.getBoundingClientRect().height;
+      announcementBar.classList.add("is-paused");
+      const full = announcementViewport.getBoundingClientRect().height;
+      await animateHeight(oneLine, full, 320);
+    };
+
+    // Leave / blur: close back to one line, then carry on scrolling from where the text is.
+    const resumeTicker = async () => {
+      const my = ++step;
+      if (reduceAnnouncementMotion) { announcementBar.classList.remove("is-paused"); startRotation(); return; }
+
+      if (announcementBar.classList.contains("is-paused")) {
+        const full = announcementViewport.getBoundingClientRect().height;
+        announcementBar.classList.remove("is-paused");
+        const oneLine = announcementViewport.getBoundingClientRect().height;
+        await animateHeight(full, oneLine, 260);
+        if (my !== step) return;
+      }
+      runMarquee(currentX());
+      startRotation();
+    };
+
+    const setPaused = (value) => {
+      if (paused === value) return;
+      paused = value;
+      if (value) pauseTicker(); else resumeTicker();
+    };
+    announcementViewport.setAttribute("tabindex", "0");
+    announcementViewport.setAttribute("title", announcements.join("  •  "));
+    announcementViewport.addEventListener("mouseenter", () => setPaused(true));
+    announcementViewport.addEventListener("mouseleave", () => {
+      if (!announcementViewport.contains(document.activeElement)) setPaused(false);
+    });
+    announcementViewport.addEventListener("focus", () => setPaused(true));
+    announcementViewport.addEventListener("blur", () => setPaused(false));
+    // Touch screens have no hover: a tap toggles between paused and scrolling.
+    announcementViewport.addEventListener("click", (e) => {
+      if (e.pointerType === "touch" || e.pointerType === "pen") setPaused(!paused);
+    });
+    window.addEventListener("resize", () => {
+      if (!paused && !announcementBar.hidden) renderAnnouncement();
+    });
+
+    function stopRotation() {
       if (rotationTimer) {
         window.clearInterval(rotationTimer);
         rotationTimer = null;
       }
-    };
+    }
 
-    const startRotation = () => {
+    function startRotation() {
       stopRotation();
-      if (announcements.length > 1) {
+      // The scrolling ticker advances on its own; timed rotation is only for reduced motion.
+      if (reduceAnnouncementMotion && announcements.length > 1) {
         rotationTimer = window.setInterval(() => {
           messageIndex = (messageIndex + 1) % announcements.length;
           renderAnnouncement();
@@ -426,6 +539,10 @@ spy();
       announcementBar.hidden = true;
       announcementReopen.hidden = false;
       announcementReopen.setAttribute("aria-expanded", "false");
+      paused = false;
+      step++;
+      stopMarquee();
+      announcementBar.classList.remove("is-paused");
       stopRotation();
       safeStorage.set(storageKey, "1");
     };

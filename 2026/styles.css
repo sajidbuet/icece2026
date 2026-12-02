@@ -251,8 +251,22 @@ strong{ font-weight: 700; }
   padding-right: 40px;
   will-change: transform;
 }
-.announcement-track.is-animating{
-  animation: announcement-marquee 10s linear 1;
+.announcement-viewport{ cursor: default; border-radius: 8px; }
+.announcement-viewport:focus-visible{
+  outline: 2px solid color-mix(in srgb, var(--brand2) 70%, white 30%);
+  outline-offset: 3px;
+}
+/* Paused (hover / focus / tap): the text has glided to the left edge; wrap it to show the whole notice.
+   The glide and the height change are animated in scripts.js. */
+.announcement-bar.is-paused .announcement-track{
+  display: block;
+  white-space: normal;
+  padding-right: 0;
+}
+.announcement-bar.is-paused .announcement-text{ line-height: 1.45; }
+/* Reduced motion: never scroll, always show the full text */
+@media (prefers-reduced-motion: reduce){
+  .announcement-track{ display: block; white-space: normal; padding-right: 0; }
 }
 .announcement-text{
   font-size: 14px;
@@ -340,10 +354,6 @@ strong{ font-weight: 700; }
 }
 
 
-@keyframes announcement-marquee{
-  0%{ transform: translateX(100%); }
-  100%{ transform: translateX(-100%); }
-}
 
 /* ============ Buttons ============ */
 .btn{
@@ -4901,20 +4911,6 @@ a.speaker-card:focus-visible{
 .talk-page{ min-height: 100vh; display: flex; flex-direction: column; }
 .talk-page main{ flex: 1; }
 
-.talk-header__inner{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gap);
-  padding: 12px var(--pad);
-}
-.talk-header .brand{ margin-top: 0; text-decoration: none; color: inherit; }
-.talk-header__actions{
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 .talk-section{ padding-top: clamp(28px, 4vw, 44px); }
 
 .talk-crumbs{
@@ -5021,7 +5017,6 @@ a.speaker-card:focus-visible{
 }
 .talk-block p{
   margin: 0 0 12px;
-  max-width: 78ch;
   line-height: 1.7;
   font-size: 16px;
 }
@@ -5063,7 +5058,6 @@ a.speaker-card:focus-visible{
   .talk-hero__photo{ object-position: center 15%; }
 }
 @media (max-width: 520px){
-  .talk-header .brand-date{ display: none; }
   .talk-pager{ grid-template-columns: 1fr; }
   .talk-pager__link--next{ grid-column: auto; }
 }
