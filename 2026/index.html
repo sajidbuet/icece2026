@@ -1865,15 +1865,15 @@
       // Sections you want in nav must have: id + data-nav="Label"
       const sections = Array.from(document.querySelectorAll("main section[data-nav][id]"));
 
-      // Build anchors in the same order the sections appear in the DOM
-      // Sections with data-nav-group="more" go into a "More" dropdown on desktop
-      // (shown inline in the mobile menu).
-      const link = sec => `<a href="#${sec.id}">${sec.getAttribute("data-nav")}</a>`;
-      const primary = sections.filter(s => s.dataset.navGroup !== "more");
-      const more = sections.filter(s => s.dataset.navGroup === "more");
+      // Build anchors in the same order the sections appear on the page.
+      // Sections with data-nav-group="more" are also copied into a "More" dropdown,
+      // which is only used at mid widths (981-1099px), where those inline links are hidden.
+      const isMore = s => s.dataset.navGroup === "more";
+      const link = (sec, cls) => `<a href="#${sec.id}"${cls ? ` class="${cls}"` : ""}>${sec.getAttribute("data-nav")}</a>`;
+      const more = sections.filter(isMore);
 
       navRoot.innerHTML =
-        primary.map(link).join("") +
+        sections.map(s => link(s, isMore(s) ? "nav-link--more" : "")).join("") +
         (more.length
           ? `<div class="nav-more">
                <button class="nav-more-btn" type="button" aria-haspopup="true" aria-expanded="false">More <span aria-hidden="true">▾</span></button>
@@ -1882,7 +1882,7 @@
           : "");
 
       // Full-screen header shows every link (no "More") in two rows: columns = ceil(links / 2)
-      navRoot.style.setProperty("--nav-cols", Math.ceil(navRoot.querySelectorAll("a").length / 2));
+      navRoot.style.setProperty("--nav-cols", Math.ceil(sections.length / 2));
 
       const moreBox = navRoot.querySelector(".nav-more");
       if (moreBox) {

@@ -5088,3 +5088,61 @@ a.speaker-card:focus-visible{
 /* portrait logo (NWPGCL): allow more height so its wordmark stays legible */
 #sponsors .sponsor-logo-wrap img.sponsor-logo--tall{ max-height: 104px; }
 @media (max-width: 560px){ #sponsors .sponsor-logo-wrap img.sponsor-logo--tall{ max-height: 84px; } }
+
+/* ==========================================
+   Menu order + mobile menu fixes
+   Links are emitted in page order. Links marked .nav-link--more are also copied into
+   the "More" dropdown, which is only used at 981-1099px; everywhere else the dropdown
+   is hidden and the inline links are shown.
+   ========================================== */
+.nav-links .nav-more{ display: none !important; }
+@media (min-width: 981px) and (max-width: 1099px){
+  .site-header .nav-links .nav-more{ display: block !important; }
+  .site-header .nav-links .nav-more-btn{ display: inline-block !important; }
+  .site-header .nav-links .nav-more-menu{ display: none !important; }
+  .site-header .nav-links .nav-more.open .nav-more-menu{ display: flex !important; }
+  .site-header .nav-links > a.nav-link--more{ display: none; }
+}
+/* every top-level link at the same weight (the old "dim the last four" rule picked arbitrary links) */
+.site-header .nav-links a:nth-last-child(-n+4){ opacity: 1; }
+
+@media (max-width: 980px){
+  /* The old dropdown rule (.nav-links absolute, translucent card) leaked into the
+     full-screen menu: links floated over the page and the Submit button stretched. */
+  body > .nav-panel .nav-links{
+    position: static;
+    inset: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  /* 1fr (not minmax(0,1fr)) so a long link list grows and the panel scrolls instead of overlapping Submit */
+  body > .nav-panel{ background: var(--bg2); grid-template-rows: auto 1fr auto; }
+  body > .nav-panel .nav-extra{ align-self: end; }
+}
+
+/* Mobile menu: calmer type size, and mark the current section with colour + a side bar
+   instead of the base rule's full 1px box. */
+@media (max-width: 980px){
+  body > .nav-panel .nav-links a{
+    font-size: 1.125rem;
+    font-weight: 600;
+    padding: 13px 0 13px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  body > .nav-panel .nav-links a:hover{
+    background: color-mix(in srgb, var(--card) 70%, transparent);
+    border-color: var(--line);
+  }
+  body > .nav-panel .nav-links a.active{
+    color: var(--brand);
+    background: color-mix(in srgb, var(--brand) 8%, transparent);
+    border-color: var(--line);
+    box-shadow: inset 3px 0 0 var(--brand2);
+  }
+}
