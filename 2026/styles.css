@@ -5146,3 +5146,12 @@ a.speaker-card:focus-visible{
     box-shadow: inset 3px 0 0 var(--brand2);
   }
 }
+
+/* Speakers: an odd card out (e.g. 5 invited speakers) sits centred under the pair above */
+@media (min-width: 901px){
+  #speakers .speaker-grid--2 > .speaker-card:last-child:nth-child(odd){
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - clamp(16px, 2.4vw, 26px)) / 2);
+  }
+}
