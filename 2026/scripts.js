@@ -376,7 +376,7 @@ spy();
 
   const announcementVersion = "2026-student-project-competition-v1";
   const announcements = [
-    "Student Project Registration open. See the Project Competition section for details.",
+    "Student Project Registration open. See the Competition section for details.",
   ];
 
   if (announcementBar && announcementText && announcementTrack && announcementClose && announcementReopen && announcements.length) {
