@@ -1246,69 +1246,336 @@
 </section>
 
     <!-- Program / Schedule -->
-    <section class="section alt" id="program" data-nav="Program" aria-label="Program schedule">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Technical Program</h2>
-          <p>
-            ICECE 2026 will feature keynote and plenary talks, parallel technical sessions, poster presentations, and networking events.
-            The detailed technical program will be published closer to the conference.
-          </p>
-        </div>
-
-        <p class="reveal"><strong>Program to be announced.</strong></p>
-        <!-- Placeholder schedule (hidden until the program is final)
-        <div class="tabs reveal" data-tabs>
-          <div class="tablist" role="tablist" aria-label="Schedule days">
-
-            <button class="tab" role="tab" aria-selected="true" aria-controls="day1" id="t-day1">
-              <span class="tab-day">Day 1</span>
-              <span class="tab-date">10 Dec · Thu</span>
-            </button>
-          
-            <button class="tab" role="tab" aria-selected="false" aria-controls="day2" id="t-day2">
-              <span class="tab-day">Day 2</span>
-              <span class="tab-date">11 Dec · Fri</span>
-            </button>
-          
-            <button class="tab" role="tab" aria-selected="false" aria-controls="day3" id="t-day3">
-              <span class="tab-day">Day 3</span>
-              <span class="tab-date">12 Dec · Sat</span>
-            </button>
-          
-          </div>
-
-          <div class="tabpanel" role="tabpanel" id="day1" aria-labelledby="t-day1">
-            <div class="agenda">
-              <div class="slot"><span class="time">09:00</span><span class="what">Registration &amp; Welcome</span></div>
-              <div class="slot"><span class="time">10:00</span><span class="what">Opening Ceremony</span></div>
-              <div class="slot"><span class="time">11:00</span><span class="what">Keynote Session</span></div>
-              <div class="slot"><span class="time">14:00</span><span class="what">Parallel Technical Sessions</span></div>
-              <div class="slot"><span class="time">17:30</span><span class="what">Poster Session &amp; Demos</span></div>
-            </div>
-          </div>
-
-          <div class="tabpanel" role="tabpanel" id="day2" aria-labelledby="t-day2" hidden>
-            <div class="agenda">
-              <div class="slot"><span class="time">09:30</span><span class="what">Invited Talk</span></div>
-              <div class="slot"><span class="time">10:30</span><span class="what">Parallel Technical Sessions</span></div>
-              <div class="slot"><span class="time">15:00</span><span class="what">Industry Panel</span></div>
-              <div class="slot"><span class="time">19:00</span><span class="what">Conference Dinner</span></div>
-            </div>
-          </div>
-
-          <div class="tabpanel" role="tabpanel" id="day3" aria-labelledby="t-day3" hidden>
-            <div class="agenda">
-              <div class="slot"><span class="time">09:30</span><span class="what">Plenary Talk</span></div>
-              <div class="slot"><span class="time">10:30</span><span class="what">Technical Sessions + Student Activities</span></div>
-              <div class="slot"><span class="time">14:30</span><span class="what">Awards &amp; Closing</span></div>
-              <div class="slot"><span class="time">16:00</span><span class="what">Campus Visit (optional)</span></div>
-            </div>
-          </div>
-        </div>
-        -->
+  <section class="section alt" id="program" data-nav="Program" aria-label="Program schedule">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Technical Program</h2>
+        <p class="prog-status">Times are Bangladesh time (UTC+6).</p>
       </div>
-    </section>
+
+      <div class="prog-filters" role="group" aria-label="Filter the program" data-program-filters>
+          <button class="prog-chip" type="button" data-filter="all" aria-pressed="true">Everything</button>
+          <button class="prog-chip" type="button" data-filter="talks" aria-pressed="false">Talks & panels</button>
+          <button class="prog-chip" type="button" data-filter="sessions" aria-pressed="false">Technical sessions</button>
+          <button class="prog-chip" type="button" data-filter="events" aria-pressed="false">Ceremonies & social</button>
+          <button class="prog-chip" type="button" data-filter="breaks" aria-pressed="false">Breaks & registration</button>
+      </div>
+
+      <div class="tabs prog-tabs" data-tabs data-program>
+        <div class="tablist" role="tablist" aria-label="Conference days">
+<button class="tab" type="button" role="tab" aria-selected="true" aria-controls="day1" id="t-day1">
+  <span class="tab-day">Day 1</span>
+  <span class="tab-date">10 Dec · Thu</span>
+</button>
+<button class="tab" type="button" role="tab" aria-selected="false" aria-controls="day2" id="t-day2">
+  <span class="tab-day">Day 2</span>
+  <span class="tab-date">11 Dec · Fri</span>
+</button>
+<button class="tab" type="button" role="tab" aria-selected="false" aria-controls="day3" id="t-day3">
+  <span class="tab-day">Day 3</span>
+  <span class="tab-date">12 Dec · Sat</span>
+</button>
+        </div>
+
+      <div class="tabpanel" role="tabpanel" id="day1" aria-labelledby="t-day1" data-date="2026-12-10">
+        <h3 class="prog-day-title">Day 1 · Thursday, 10 December 2026</h3>
+        <ol class="prog-list">
+              <li class="prog-item prog-item--reg" data-cat="breaks" data-start="08:00" data-end="10:00">
+                <p class="prog-time">8:00 AM–10:00 AM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Registration</span></div>
+                  <h4 class="prog-title">Registration</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--oral" data-cat="sessions" data-start="08:30" data-end="09:45">
+                <p class="prog-time">8:30 AM–9:45 AM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Oral sessions</span></div>
+                  <h4 class="prog-title">Technical Oral Sessions</h4>
+                  <ul class="prog-codes" aria-label="Session codes"><li>D1-1.1</li><li>D1-1.2</li><li>D1-1.3</li><li>D1-1.4</li><li>D1-1.5</li><li>D1-1.6</li></ul>
+                </div>
+              </li>
+              <li class="prog-item prog-item--poster" data-cat="sessions" data-start="09:45" data-end="11:30">
+                <p class="prog-time">9:45 AM–11:30 AM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Posters</span></div>
+                  <h4 class="prog-title">Technical Poster Sessions</h4>
+                  <ul class="prog-codes" aria-label="Session codes"><li>P1.1</li><li>P1.2</li><li>P1.3</li><li>P1.4</li></ul>
+                </div>
+              </li>
+              <li class="prog-item prog-item--break" data-cat="breaks" data-start="11:00" data-end="11:30">
+                <p class="prog-time">11:00 AM–11:30 AM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Break</span></div>
+                  <h4 class="prog-title">Tea Break</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--panel" data-cat="talks" data-start="11:30" data-end="13:00">
+                <p class="prog-time">11:30 AM–1:00 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Panel</span></div>
+                  <h4 class="prog-title">Technical Panel Session 1</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--break" data-cat="breaks" data-start="13:00" data-end="14:00">
+                <p class="prog-time">1:00 PM–2:00 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Break</span></div>
+                  <h4 class="prog-title">Lunch and Prayer Break</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--ceremony" data-cat="events" data-start="14:00" data-end="15:30">
+                <p class="prog-time">2:00 PM–3:30 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Ceremony</span></div>
+                  <h4 class="prog-title">Inaugural Ceremony</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--break" data-cat="breaks" data-start="15:30" data-end="16:00">
+                <p class="prog-time">3:30 PM–4:00 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Break</span></div>
+                  <h4 class="prog-title">Tea Break</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--oral" data-cat="sessions" data-start="16:00" data-end="18:30">
+                <p class="prog-time">4:00 PM–6:30 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Oral sessions</span></div>
+                  <h4 class="prog-title">Technical Oral Sessions</h4>
+                  <ul class="prog-codes" aria-label="Session codes"><li>D1-2.1</li><li>D1-2.2</li><li>D1-2.3</li><li>D1-2.4</li><li>D1-2.5</li><li>D1-2.6</li></ul>
+                </div>
+              </li>
+              <li class="prog-item prog-item--keynote" data-cat="talks" data-start="18:30" data-end="19:30">
+                <p class="prog-time">6:30 PM–7:30 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Keynote</span></div>
+                  <h4 class="prog-title">Keynote Talk</h4>
+<a class="prog-speaker" href="talks/don-tan.html">
+  <img src="assets/speakers/don-tan.jpg" alt="" loading="lazy" decoding="async">
+  <span class="prog-speaker__text"><strong>Dr. Don Tan, IEEE Fellow</strong><em>Data Center Challenges: Powering &ldquo;the AI Factories&rdquo;</em></span>
+  <span class="prog-speaker__go" aria-hidden="true">&rarr;</span>
+</a>
+                </div>
+              </li>
+        </ol>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="day2" aria-labelledby="t-day2" data-date="2026-12-11" hidden>
+        <h3 class="prog-day-title">Day 2 · Friday, 11 December 2026</h3>
+        <ol class="prog-list">
+              <li class="prog-item prog-item--reg" data-cat="breaks" data-start="08:00" data-end="10:30">
+                <p class="prog-time">8:00 AM–10:30 AM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Registration</span></div>
+                  <h4 class="prog-title">Registration</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--oral" data-cat="sessions talks" data-start="08:30" data-end="10:00">
+                <p class="prog-time">8:30 AM–10:00 AM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Oral sessions</span></div>
+                  <h4 class="prog-title">Technical Oral Sessions</h4>
+                  <ul class="prog-codes" aria-label="Session codes"><li>D2-1.1</li><li>D2-1.2</li><li>D2-1.3</li><li>D2-1.4</li><li>D2-1.5</li><li>D2-1.6</li></ul>
+<a class="prog-speaker" href="talks/farhina-haque.html">
+  <img src="assets/speakers/farhina-haque.jpg" alt="" loading="lazy" decoding="async">
+  <span class="prog-speaker__text"><span class="prog-speaker__kicker">Invited Talk 1</span><strong>Dr. Farhina Haque</strong><em>Emerging Dielectric Challenges in Modern Power and Energy Systems and Various Approaches for Mitigation</em></span>
+  <span class="prog-speaker__go" aria-hidden="true">&rarr;</span>
+</a>
+                </div>
+              </li>
+              <li class="prog-item prog-item--break" data-cat="breaks" data-start="10:00" data-end="10:15">
+                <p class="prog-time">10:00 AM–10:15 AM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Break</span></div>
+                  <h4 class="prog-title">Tea Break</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--oral" data-cat="sessions talks" data-start="10:15" data-end="12:00">
+                <p class="prog-time">10:15 AM–12:00 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Oral sessions</span></div>
+                  <h4 class="prog-title">Technical Oral Sessions</h4>
+                  <ul class="prog-codes" aria-label="Session codes"><li>D2-2.1</li><li>D2-2.2</li><li>D2-2.3</li><li>D2-2.4</li><li>D2-2.5</li><li>D2-2.6</li></ul>
+<a class="prog-speaker" href="talks/md-selim-habib.html">
+  <img src="assets/speakers/md-selim-habib.jpg" alt="" loading="lazy" decoding="async">
+  <span class="prog-speaker__text"><span class="prog-speaker__kicker">Invited Talk 2</span><strong>Dr. Md Selim Habib</strong><em>Beyond Conventional Optical Fibers: Hollow-Core Fiber Technology for the AI Era</em></span>
+  <span class="prog-speaker__go" aria-hidden="true">&rarr;</span>
+</a>
+                </div>
+              </li>
+              <li class="prog-item prog-item--keynote" data-cat="talks" data-start="12:00" data-end="13:00">
+                <p class="prog-time">12:00 PM–1:00 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Keynote</span></div>
+                  <h4 class="prog-title">Keynote Talk</h4>
+<a class="prog-speaker" href="talks/mathews-jacob.html">
+  <img src="assets/speakers/mathews-jacob.jpg" alt="" loading="lazy" decoding="async">
+  <span class="prog-speaker__text"><strong>Dr. Mathews Jacob, IEEE Fellow</strong><em>From Fourier samples to medical decisions: signal processing and AI in modern MRI</em></span>
+  <span class="prog-speaker__go" aria-hidden="true">&rarr;</span>
+</a>
+                </div>
+              </li>
+              <li class="prog-item prog-item--break" data-cat="breaks" data-start="13:00" data-end="14:15">
+                <p class="prog-time">1:00 PM–2:15 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Break</span></div>
+                  <h4 class="prog-title">Lunch and Jumu’ah Prayer Break</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--poster" data-cat="sessions" data-start="14:15" data-end="16:00">
+                <p class="prog-time">2:15 PM–4:00 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Posters</span></div>
+                  <h4 class="prog-title">Technical Poster Sessions</h4>
+                  <ul class="prog-codes" aria-label="Session codes"><li>P2.1</li><li>P2.2</li><li>P2.3</li><li>P2.4</li></ul>
+                </div>
+              </li>
+              <li class="prog-item prog-item--break" data-cat="breaks" data-start="15:45" data-end="16:00">
+                <p class="prog-time">3:45 PM–4:00 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Break</span></div>
+                  <h4 class="prog-title">Tea Break</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--oral" data-cat="sessions talks" data-start="16:00" data-end="17:45">
+                <p class="prog-time">4:00 PM–5:45 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Oral sessions</span></div>
+                  <h4 class="prog-title">Technical Oral Sessions</h4>
+                  <ul class="prog-codes" aria-label="Session codes"><li>D2-3.1</li><li>D2-3.2</li><li>D2-3.3</li><li>D2-3.4</li><li>D2-3.5</li><li>D2-3.6</li></ul>
+<a class="prog-speaker" href="talks/sanchita-ghose.html">
+  <img src="assets/speakers/sanchita-ghose.jpg" alt="" loading="lazy" decoding="async">
+  <span class="prog-speaker__text"><span class="prog-speaker__kicker">Invited Talk 3</span><strong>Dr. Sanchita Ghose</strong><em>Evolving Perception: Advancing Multimodal and Cross-modal Intelligence for Human Sensory Enhancement</em></span>
+  <span class="prog-speaker__go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="prog-speaker" href="talks/muhammad-monirul-islam.html">
+  <img src="assets/speakers/muhammad-monirul-islam.jpg" alt="" loading="lazy" decoding="async">
+  <span class="prog-speaker__text"><span class="prog-speaker__kicker">Invited Talk 4</span><strong>Dr. Muhammad Monirul Islam</strong><em>Next-Generation Semiconductors for Energy and Nanoelectronics: Perspectives from Metal Oxides to 2D Layered Chalcogenides</em></span>
+  <span class="prog-speaker__go" aria-hidden="true">&rarr;</span>
+</a>
+                </div>
+              </li>
+              <li class="prog-item prog-item--keynote" data-cat="talks" data-start="17:45" data-end="18:30">
+                <p class="prog-time">5:45 PM–6:30 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Keynote</span></div>
+                  <h4 class="prog-title">Keynote Talk</h4>
+<a class="prog-speaker" href="talks/saifur-rahman.html">
+  <img src="assets/speakers/saifur-rahman.jpg" alt="" loading="lazy" decoding="async">
+  <span class="prog-speaker__text"><strong>Dr. Saifur Rahman, IEEE Life Fellow</strong><em>A Look into the Climate Impact of Electric Vehicles</em></span>
+  <span class="prog-speaker__go" aria-hidden="true">&rarr;</span>
+</a>
+                </div>
+              </li>
+              <li class="prog-item prog-item--social" data-cat="events" data-start="18:30">
+                <p class="prog-time">6:30 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Social</span></div>
+                  <h4 class="prog-title">Conference Banquet</h4>
+                  <p class="prog-note">The Westin Dhaka</p>
+                </div>
+              </li>
+        </ol>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="day3" aria-labelledby="t-day3" data-date="2026-12-12" hidden>
+        <h3 class="prog-day-title">Day 3 · Saturday, 12 December 2026</h3>
+        <ol class="prog-list">
+              <li class="prog-item prog-item--reg" data-cat="breaks" data-start="08:00" data-end="09:00">
+                <p class="prog-time">8:00 AM–9:00 AM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Registration</span></div>
+                  <h4 class="prog-title">Registration</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--oral" data-cat="sessions" data-start="08:30" data-end="10:45">
+                <p class="prog-time">8:30 AM–10:45 AM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Oral sessions</span></div>
+                  <h4 class="prog-title">Technical Oral Sessions</h4>
+                  <ul class="prog-codes" aria-label="Session codes"><li>D3-1.1</li><li>D3-1.2</li><li>D3-1.3</li><li>D3-1.4</li><li>D3-1.5</li><li>D3-1.6</li></ul>
+                </div>
+              </li>
+              <li class="prog-item prog-item--competition" data-cat="sessions" data-start="09:00" data-end="13:00">
+                <p class="prog-time">9:00 AM–1:00 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Competition</span></div>
+                  <h4 class="prog-title">Student Project Competition</h4>
+                  <a class="prog-link" href="#student-project-competition">Competition details <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </li>
+              <li class="prog-item prog-item--break" data-cat="breaks" data-start="10:45" data-end="11:00">
+                <p class="prog-time">10:45 AM–11:00 AM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Break</span></div>
+                  <h4 class="prog-title">Tea Break</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--industry" data-cat="talks" data-start="11:00" data-end="13:00">
+                <p class="prog-time">11:00 AM–1:00 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Industry</span></div>
+                  <h4 class="prog-title">Industry Talk</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--social" data-cat="events" data-start="11:00" data-end="17:00">
+                <p class="prog-time">11:00 AM–5:00 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Social</span></div>
+                  <h4 class="prog-title">Local Tour</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--break" data-cat="breaks" data-start="13:00" data-end="14:00">
+                <p class="prog-time">1:00 PM–2:00 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Break</span></div>
+                  <h4 class="prog-title">Lunch and Prayer Break</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--keynote" data-cat="talks" data-start="14:00" data-end="15:00">
+                <p class="prog-time">2:00 PM–3:00 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Keynote</span></div>
+                  <h4 class="prog-title">Keynote Talk</h4>
+<a class="prog-speaker" href="talks/ashutosh-dutta.html">
+  <img src="assets/speakers/ashutosh-dutta.jpg" alt="" loading="lazy" decoding="async">
+  <span class="prog-speaker__text"><strong>Dr. Ashutosh Dutta, IEEE Fellow</strong><em>Future Networks: Applications, Security, and Testbed</em></span>
+  <span class="prog-speaker__go" aria-hidden="true">&rarr;</span>
+</a>
+                </div>
+              </li>
+              <li class="prog-item prog-item--invited" data-cat="talks" data-start="15:00" data-end="15:30">
+                <p class="prog-time">3:00 PM–3:30 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Invited talk</span></div>
+                  <h4 class="prog-title">Invited Talk</h4>
+<a class="prog-speaker" href="talks/m-a-awal.html">
+  <img src="assets/speakers/m-a-awal.jpg" alt="" loading="lazy" decoding="async">
+  <span class="prog-speaker__text"><span class="prog-speaker__kicker">Invited Talk 5</span><strong>Dr. M A Awal</strong><em>Towards a Power Electronics Dominated Grid: Enabling Electrification and Infrastructure for AI</em></span>
+  <span class="prog-speaker__go" aria-hidden="true">&rarr;</span>
+</a>
+                </div>
+              </li>
+              <li class="prog-item prog-item--panel" data-cat="talks" data-start="15:30" data-end="17:30">
+                <p class="prog-time">3:30 PM–5:30 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Panel</span></div>
+                  <h4 class="prog-title">Technical Panel Session 2</h4>
+                </div>
+              </li>
+              <li class="prog-item prog-item--ceremony" data-cat="events" data-start="17:30" data-end="18:30">
+                <p class="prog-time">5:30 PM–6:30 PM</p>
+                <div class="prog-body">
+                  <div class="prog-meta"><span class="prog-tag">Ceremony</span></div>
+                  <h4 class="prog-title">Closing Ceremony, Recognition &amp; Prize Giving</h4>
+                </div>
+              </li>
+        </ol>
+      </div>
+      </div>
+    </div>
+  </section>
     <!-- Venue -->
     <section class="section" id="venue" data-nav="Venue" aria-label="Venue and travel">
       <div class="container">
@@ -1531,16 +1798,16 @@
         <div class="sponsor-grid sponsor-grid--platinum" aria-label="Platinum Sponsor logos">
           <article class="sponsor-card sponsor-card--xl">
             <div class="sponsor-logo-wrap">
-              <img loading="lazy" decoding="async" src="assets/sponsors/confidence-group.png" alt="Confidence Group logo" />
+              <img loading="lazy" decoding="async" src="assets/sponsors/confidence-group.png?v=2" alt="Confidence Group logo" />
             </div>
             <span class="sponsor-name">Confidence Group</span>
           </article>
 
           <article class="sponsor-card sponsor-card--xl">
             <div class="sponsor-logo-wrap">
-              <img loading="lazy" decoding="async" src="assets/sponsors/sq-cables.png" alt="SQ Cables logo" />
+              <img loading="lazy" decoding="async" src="assets/sponsors/sq-group.png" alt="SQ Group logo" />
             </div>
-            <span class="sponsor-name">SQ Cables</span>
+            <span class="sponsor-name">SQ Group</span>
           </article>
 
           <article class="sponsor-card sponsor-card--xl">
@@ -1561,23 +1828,30 @@
         <div class="sponsor-grid sponsor-grid--gold" aria-label="Gold Sponsor logos">
           <article class="sponsor-card sponsor-card--xl">
             <div class="sponsor-logo-wrap">
-              <img loading="lazy" decoding="async" src="assets/sponsors/ulkasemi.png" alt="Ulkasemi logo" />
+              <img loading="lazy" decoding="async" src="assets/sponsors/ulkasemi.png?v=2" alt="Ulkasemi logo" />
             </div>
             <span class="sponsor-name">Ulkasemi</span>
           </article>
 
           <article class="sponsor-card sponsor-card--xl">
             <div class="sponsor-logo-wrap">
-              <img loading="lazy" decoding="async" src="assets/sponsors/adex.png" alt="Adex logo" />
+              <img loading="lazy" decoding="async" src="assets/sponsors/adex.png?v=2" alt="Adex logo" />
             </div>
             <span class="sponsor-name">Adex</span>
           </article>
 
           <article class="sponsor-card sponsor-card--xl">
             <div class="sponsor-logo-wrap">
-              <img loading="lazy" decoding="async" class="sponsor-logo--tall" src="assets/sponsors/nwpgcl.png" alt="North-West Power Generation Company Limited (NWPGCL) logo" />
+              <img loading="lazy" decoding="async" class="sponsor-logo--tall" src="assets/sponsors/nwpgcl.png?v=2" alt="North-West Power Generation Company Limited (NWPGCL) logo" />
             </div>
-            <span class="sponsor-name">North-West Power Generation Company Limited (NWPGCL)</span>
+            <span class="sponsor-name">NWPGCL</span>
+          </article>
+
+          <article class="sponsor-card sponsor-card--xl">
+            <div class="sponsor-logo-wrap">
+              <img loading="lazy" decoding="async" src="assets/sponsors/solaric.png" alt="Solaric logo" />
+            </div>
+            <span class="sponsor-name">Solaric</span>
           </article>
         </div>
       </section>

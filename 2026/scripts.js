@@ -367,6 +367,46 @@ spy();
   }
 
 
+  // -------- Program: type filters + live "Now" marker --------
+  const program = document.querySelector("[data-program]");
+  if (program) {
+    const items = [...program.querySelectorAll(".prog-item")];
+    const chips = [...document.querySelectorAll("[data-program-filters] [data-filter]")];
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const filter = chip.dataset.filter;
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+        items.forEach((li) => { li.hidden = filter !== "all" && !li.dataset.cat.split(" ").includes(filter); });
+      });
+    });
+
+    // Conference clock is Bangladesh time (UTC+6), whatever the visitor's time zone is.
+    const dhakaNow = () => new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString();
+    const markNow = () => {
+      const iso = dhakaNow();
+      const today = iso.slice(0, 10);
+      const clock = iso.slice(11, 16);
+      items.forEach((li) => {
+        const day = li.closest("[data-date]").dataset.date;
+        const on = day === today && clock >= li.dataset.start && clock < (li.dataset.end || "23:00");
+        li.classList.toggle("is-now", on);
+        const badge = li.querySelector(".prog-now");
+        if (on && !badge) li.querySelector(".prog-meta").insertAdjacentHTML("beforeend", '<span class="prog-now">Now</span>');
+        if (!on && badge) badge.remove();
+      });
+    };
+    markNow();
+    setInterval(markNow, 60 * 1000);
+
+    // During the conference, open on today's tab (without moving keyboard focus).
+    const todayPanel = program.querySelector(`[data-date="${dhakaNow().slice(0, 10)}"]`);
+    if (todayPanel) {
+      program.querySelectorAll("[role='tab']").forEach((t) => t.setAttribute("aria-selected", String(t.getAttribute("aria-controls") === todayPanel.id)));
+      program.querySelectorAll("[role='tabpanel']").forEach((p) => { p.hidden = p !== todayPanel; });
+    }
+  }
+
+
   // -------- Dismissible announcement banner --------
   const announcementBar = document.getElementById("announcementBar");
   const announcementText = document.getElementById("announcementText");
