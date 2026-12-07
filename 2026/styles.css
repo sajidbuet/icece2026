@@ -5166,7 +5166,6 @@ a.speaker-card:focus-visible{
 }
 
 /* ============ Program schedule (tabbed by day, filterable) ============ */
-#program .prog-status{ font-size: .92rem; color: var(--muted); }
 #program .prog-filters{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 #program .prog-chip{
   font: inherit; font-size: .9rem; cursor: pointer;
