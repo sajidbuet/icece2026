@@ -372,13 +372,43 @@ spy();
   if (program) {
     const items = [...program.querySelectorAll(".prog-item")];
     const chips = [...document.querySelectorAll("[data-program-filters] [data-filter]")];
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const filter = chip.dataset.filter;
-        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
-        items.forEach((li) => { li.hidden = filter !== "all" && !li.dataset.cat.split(" ").includes(filter); });
+    // "overview" = compact one-line-per-slot view (default with JS); others = full detail, optionally filtered.
+    const applyFilter = (chip) => {
+      const filter = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      program.dataset.view = filter === "overview" ? "overview" : "detail";
+      items.forEach((li) => {
+        li.hidden = filter !== "all" && filter !== "overview" && !li.dataset.cat.split(" ").includes(filter);
       });
-    });
+    };
+    chips.forEach((chip) => chip.addEventListener("click", () => applyFilter(chip)));
+    const overviewChip = chips.find((c) => c.dataset.filter === "overview");
+    if (overviewChip) applyFilter(overviewChip);
+
+    // Track highlight: dim sessions of other tracks, show per-day session counts on the day tabs.
+    const trackBar = document.querySelector("[data-track-filters]");
+    if (trackBar) {
+      trackBar.hidden = false;
+      const trackBtns = [...trackBar.querySelectorAll("[data-tn]")];
+      const tagged = [...program.querySelectorAll(".prog-sess, .prog-summary abbr")];
+      const dayTabs = [...program.querySelectorAll("[role='tab']")];
+      const highlight = (tn) => {
+        trackBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tn === tn)));
+        if (tn) program.dataset.hl = tn; else delete program.dataset.hl;
+        program.style.setProperty("--hl", tn ? `var(--t${tn})` : "");
+        tagged.forEach((el) => el.classList.toggle("is-hl", !!tn && el.dataset.tracks.split(" ").includes(tn)));
+        items.forEach((li) => {
+          li.classList.toggle("no-hl", !!tn && !!li.querySelector(".prog-sess") && !li.querySelector(".prog-sess.is-hl"));
+        });
+        dayTabs.forEach((t) => {
+          t.querySelector(".tab-count")?.remove();
+          if (!tn) return;
+          const n = document.getElementById(t.getAttribute("aria-controls")).querySelectorAll(".prog-sess.is-hl").length;
+          t.querySelector(".tab-day").insertAdjacentHTML("beforeend", `<span class="tab-count" title="Sessions in Track ${tn} on this day">${n}</span>`);
+        });
+      };
+      trackBtns.forEach((b) => b.addEventListener("click", () => highlight(b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.tn)));
+    }
 
     // Conference clock is Bangladesh time (UTC+6), whatever the visitor's time zone is.
     const dhakaNow = () => new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString();

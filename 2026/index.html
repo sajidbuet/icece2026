@@ -336,7 +336,7 @@
 
     <div class="grid-2">
 
-      <article class="card reveal" data-track="Track 1">
+      <article class="card reveal" data-track="Track 1" data-tn="1">
         <h3>Algorithms, Artificial Intelligence and Data Science</h3>
         <ul class="bullets">
           <li>Algorithms and Computation</li>
@@ -350,7 +350,7 @@
         </ul>
       </article>
 
-      <article class="card reveal" data-track="Track 2">
+      <article class="card reveal" data-track="Track 2" data-tn="2">
         <h3>Computer Systems, Networks and Security</h3>
         <ul class="bullets">
           <li>Computer Architecture &amp; Systems</li>
@@ -362,7 +362,7 @@
         </ul>
       </article>
 
-      <article class="card reveal" data-track="Track 3">
+      <article class="card reveal" data-track="Track 3" data-tn="3">
         <h3>Signal Processing, Computer Vision and Human–Computer Interaction</h3>
         <ul class="bullets">
           <li>Signal, Image &amp; Video Processing</li>
@@ -373,7 +373,7 @@
         </ul>
       </article>
 
-      <article class="card reveal" data-track="Track 4">
+      <article class="card reveal" data-track="Track 4" data-tn="4">
         <h3>Communication Systems and Networks</h3>
         <ul class="bullets">
           <li>Telecommunication Theory and Systems</li>
@@ -385,7 +385,7 @@
         </ul>
       </article>
 
-      <article class="card reveal" data-track="Track 5">
+      <article class="card reveal" data-track="Track 5" data-tn="5">
         <h3>Electronic Devices, Materials and Photonics</h3>
         <ul class="bullets">
           <li>Electronic and Photonic Materials</li>
@@ -397,7 +397,7 @@
         </ul>
       </article>
 
-      <article class="card reveal" data-track="Track 6">
+      <article class="card reveal" data-track="Track 6" data-tn="6">
         <h3>VLSI, Nanotechnology and Microsystems</h3>
         <ul class="bullets">
           <li>VLSI Circuits &amp; Systems</li>
@@ -408,7 +408,7 @@
         </ul>
       </article>
 
-      <article class="card reveal" data-track="Track 7">
+      <article class="card reveal" data-track="Track 7" data-tn="7">
         <h3>Power, Energy and Smart Grid Technologies</h3>
         <ul class="bullets">
           <li>Electrical Machines &amp; Drives</li>
@@ -422,7 +422,7 @@
         </ul>
       </article>
 
-      <article class="card reveal" data-track="Track 8">
+      <article class="card reveal" data-track="Track 8" data-tn="8">
         <h3>Robotics, Automation, Biomedical Engineering</h3>
         <ul class="bullets">
           <li>Robotics, Control &amp; Automation</li>
@@ -434,7 +434,7 @@
         </ul>
       </article>
 
-      <article class="card reveal" data-track="Track 9">
+      <article class="card reveal" data-track="Track 9" data-tn="9">
         <h3>Emerging and Cross-Disciplinary Technologies</h3>
         <ul class="bullets">
 
@@ -1255,12 +1255,34 @@
       </div>
 
       <div class="prog-filters" role="group" aria-label="Filter the program" data-program-filters>
-          <button class="prog-chip" type="button" data-filter="all" aria-pressed="true">Everything</button>
+          <button class="prog-chip" type="button" data-filter="overview" aria-pressed="false">Overview</button>
+          <button class="prog-chip" type="button" data-filter="all" aria-pressed="true">Everything (with paper IDs)</button>
           <button class="prog-chip" type="button" data-filter="talks" aria-pressed="false">Talks & panels</button>
           <button class="prog-chip" type="button" data-filter="sessions" aria-pressed="false">Technical sessions</button>
           <button class="prog-chip" type="button" data-filter="events" aria-pressed="false">Ceremonies & social</button>
           <button class="prog-chip" type="button" data-filter="breaks" aria-pressed="false">Breaks & registration</button>
       </div>
+
+      <div class="prog-tracks" role="group" aria-label="Highlight a conference track" data-track-filters hidden>
+        <span class="prog-tracks__label">Tracks</span>
+        <button class="prog-track" type="button" data-tn="1" aria-pressed="false" title="Track 1: Algorithms, Artificial Intelligence and Data Science"><b>T1</b> AI &amp; Data</button>
+        <button class="prog-track" type="button" data-tn="2" aria-pressed="false" title="Track 2: Computer Systems, Networks and Security"><b>T2</b> Systems &amp; Security</button>
+        <button class="prog-track" type="button" data-tn="3" aria-pressed="false" title="Track 3: Signal Processing, Computer Vision and Human–Computer Interaction"><b>T3</b> Signal &amp; Vision</button>
+        <button class="prog-track" type="button" data-tn="4" aria-pressed="false" title="Track 4: Communication Systems and Networks"><b>T4</b> Comms</button>
+        <button class="prog-track" type="button" data-tn="5" aria-pressed="false" title="Track 5: Electronic Devices, Materials and Photonics"><b>T5</b> Devices &amp; Photonics</button>
+        <button class="prog-track" type="button" data-tn="6" aria-pressed="false" title="Track 6: VLSI, Nanotechnology and Microsystems"><b>T6</b> VLSI</button>
+        <button class="prog-track" type="button" data-tn="7" aria-pressed="false" title="Track 7: Power, Energy and Smart Grid Technologies"><b>T7</b> Power</button>
+        <button class="prog-track" type="button" data-tn="8" aria-pressed="false" title="Track 8: Robotics, Automation, Biomedical Engineering"><b>T8</b> Robotics &amp; Bio</button>
+        <button class="prog-track" type="button" data-tn="9" aria-pressed="false" title="Track 9: Emerging and Cross-Disciplinary Technologies"><b>T9</b> Emerging</button>
+      </div>
+
+      <p class="prog-legend">
+        <span class="prog-legend__title">How to read a session:</span>
+        <span class="prog-legend__item"><span class="prog-sess__code">D1-1.1</span> session code</span>
+        <span class="prog-legend__item"><span class="prog-sess__abbr">ARFM</span> topic</span>
+        <span class="prog-legend__item"><span class="prog-sess__track" data-tn="4">T4</span> track (colour)</span>
+        <span class="prog-legend__item"><span class="prog-paper-sample" data-tn="4">178</span> paper ID</span>
+      </p>
 
       <div class="tabs prog-tabs" data-tabs data-program>
         <div class="tablist" role="tablist" aria-label="Conference days">
@@ -1293,7 +1315,39 @@
                 <div class="prog-body">
                   <div class="prog-meta"><span class="prog-tag">Oral sessions</span></div>
                   <h4 class="prog-title">Technical Oral Sessions</h4>
-                  <ul class="prog-codes" aria-label="Session codes"><li>D1-1.1</li><li>D1-1.2</li><li>D1-1.3</li><li>D1-1.4</li><li>D1-1.5</li><li>D1-1.6</li></ul>
+                  <p class="prog-summary"><span>6 parallel sessions</span> <abbr data-tn="4" data-tracks="4" title="Antenna Design, RF, and Microwave Engineering (Track 4)">ARFM</abbr> <abbr data-tn="6" data-tracks="6" title="VLSI Circuit and System Design (Track 6)">VLSI</abbr> <abbr data-tn="7" data-tracks="7" title="Electrical Machines, Drives, and Motor Control (Track 7)">EMDC</abbr> <abbr data-tn="1" data-tracks="1" title="Data Mining and Big Data Analytics (Track 1)">DMBA</abbr> <abbr data-tn="8" data-tracks="8" title="Robotics, Control, and Autonomous Systems (Track 8)">RCAS</abbr> <abbr data-tn="1" data-tracks="1" title="Explainable, Trustworthy, and Responsible AI (Part 1) (Track 1)">ETRA-1</abbr></p>
+                  <ul class="prog-sessions" aria-label="Parallel sessions">
+                    <li class="prog-sess" id="session-d1-1-1" data-tn="4" data-tracks="4">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D1-1.1</span><span class="prog-sess__abbr">ARFM</span><span class="prog-sess__track" data-tn="4" title="Track 4: Communication Systems and Networks">T4</span></p>
+                      <p class="prog-sess__title">Antenna Design, RF, and Microwave Engineering</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D1-1.1"><li>178</li><li>320</li><li>335</li><li>358</li><li>755</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d1-1-2" data-tn="6" data-tracks="6">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D1-1.2</span><span class="prog-sess__abbr">VLSI</span><span class="prog-sess__track" data-tn="6" title="Track 6: VLSI, Nanotechnology and Microsystems">T6</span></p>
+                      <p class="prog-sess__title">VLSI Circuit and System Design</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D1-1.2"><li>464</li><li>496</li><li>829</li><li>895</li><li>1084</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d1-1-3" data-tn="7" data-tracks="7">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D1-1.3</span><span class="prog-sess__abbr">EMDC</span><span class="prog-sess__track" data-tn="7" title="Track 7: Power, Energy and Smart Grid Technologies">T7</span></p>
+                      <p class="prog-sess__title">Electrical Machines, Drives, and Motor Control</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D1-1.3"><li>437</li><li>717</li><li>820</li><li>830</li><li>1067</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d1-1-4" data-tn="1" data-tracks="1">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D1-1.4</span><span class="prog-sess__abbr">DMBA</span><span class="prog-sess__track" data-tn="1" title="Track 1: Algorithms, Artificial Intelligence and Data Science">T1</span></p>
+                      <p class="prog-sess__title">Data Mining and Big Data Analytics</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D1-1.4"><li>422</li><li>432</li><li>733</li><li>781</li><li>845</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d1-1-5" data-tn="8" data-tracks="8">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D1-1.5</span><span class="prog-sess__abbr">RCAS</span><span class="prog-sess__track" data-tn="8" title="Track 8: Robotics, Automation, Biomedical Engineering">T8</span></p>
+                      <p class="prog-sess__title">Robotics, Control, and Autonomous Systems</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D1-1.5"><li>132</li><li>243</li><li>520</li><li>1113</li><li>1025</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d1-1-6" data-tn="1" data-tracks="1">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D1-1.6</span><span class="prog-sess__abbr">ETRA-1</span><span class="prog-sess__track" data-tn="1" title="Track 1: Algorithms, Artificial Intelligence and Data Science">T1</span></p>
+                      <p class="prog-sess__title">Explainable, Trustworthy, and Responsible AI (Part 1)</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D1-1.6"><li>222</li><li>409</li><li>448</li><li>590</li><li>621</li></ul>
+                    </li>
+                  </ul>
                 </div>
               </li>
               <li class="prog-item prog-item--poster" data-cat="sessions" data-start="09:45" data-end="11:30">
@@ -1301,7 +1355,29 @@
                 <div class="prog-body">
                   <div class="prog-meta"><span class="prog-tag">Posters</span></div>
                   <h4 class="prog-title">Technical Poster Sessions</h4>
-                  <ul class="prog-codes" aria-label="Session codes"><li>P1.1</li><li>P1.2</li><li>P1.3</li><li>P1.4</li></ul>
+                  <p class="prog-summary"><span>4 parallel sessions</span> <abbr data-tn="8" data-tracks="8" title="Medical Imaging and Diagnostic Technologies (Track 8)">MIDT</abbr> <abbr data-tn="8" data-tracks="8" title="AI and Machine Learning in Healthcare (Part 1) (Track 8)">AIMH-1</abbr> <abbr data-tn="4" data-tracks="4" title="Antenna Design, RF, and Microwave Engineering (Track 4)">ARFM</abbr> <abbr data-tn="5" data-tracks="5" title="Electronic Materials and Device Physics (Track 5)">EMDP</abbr></p>
+                  <ul class="prog-sessions" aria-label="Parallel sessions">
+                    <li class="prog-sess" id="session-p1-1" data-tn="8" data-tracks="8">
+                      <p class="prog-sess__head"><span class="prog-sess__code">P1.1</span><span class="prog-sess__abbr">MIDT</span><span class="prog-sess__track" data-tn="8" title="Track 8: Robotics, Automation, Biomedical Engineering">T8</span></p>
+                      <p class="prog-sess__title">Medical Imaging and Diagnostic Technologies</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session P1.1"><li>587</li><li>109</li><li>647</li><li>907</li><li>923</li><li>925</li><li>962</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-p1-2" data-tn="8" data-tracks="8">
+                      <p class="prog-sess__head"><span class="prog-sess__code">P1.2</span><span class="prog-sess__abbr">AIMH-1</span><span class="prog-sess__track" data-tn="8" title="Track 8: Robotics, Automation, Biomedical Engineering">T8</span></p>
+                      <p class="prog-sess__title">AI and Machine Learning in Healthcare (Part 1)</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session P1.2"><li>99</li><li>292</li><li>393</li><li>944</li><li>1050</li><li>1091</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-p1-3" data-tn="4" data-tracks="4">
+                      <p class="prog-sess__head"><span class="prog-sess__code">P1.3</span><span class="prog-sess__abbr">ARFM</span><span class="prog-sess__track" data-tn="4" title="Track 4: Communication Systems and Networks">T4</span></p>
+                      <p class="prog-sess__title">Antenna Design, RF, and Microwave Engineering</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session P1.3"><li>366</li><li>487</li><li>635</li><li>708</li><li>831</li><li>939</li><li>1071</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-p1-4" data-tn="5" data-tracks="5">
+                      <p class="prog-sess__head"><span class="prog-sess__code">P1.4</span><span class="prog-sess__abbr">EMDP</span><span class="prog-sess__track" data-tn="5" title="Track 5: Electronic Devices, Materials and Photonics">T5</span></p>
+                      <p class="prog-sess__title">Electronic Materials and Device Physics</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session P1.4"><li>242</li><li>373</li><li>793</li><li>814</li><li>915</li><li>1021</li></ul>
+                    </li>
+                  </ul>
                 </div>
               </li>
               <li class="prog-item prog-item--break" data-cat="breaks" data-start="11:00" data-end="11:30">
@@ -1344,7 +1420,39 @@
                 <div class="prog-body">
                   <div class="prog-meta"><span class="prog-tag">Oral sessions</span></div>
                   <h4 class="prog-title">Technical Oral Sessions</h4>
-                  <ul class="prog-codes" aria-label="Session codes"><li>D1-2.1</li><li>D1-2.2</li><li>D1-2.3</li><li>D1-2.4</li><li>D1-2.5</li><li>D1-2.6</li></ul>
+                  <p class="prog-summary"><span>6 parallel sessions</span> <abbr data-tn="4" data-tracks="4" title="Wireless Communications (Track 4)">WC</abbr> <abbr data-tn="5" data-tracks="5" title="Electronic Materials and Device Physics (Track 5)">EMDP</abbr> <abbr data-tn="7" data-tracks="7" title="Power System Operation, Control, and Stability (Track 7)">PSOCS</abbr> <abbr data-tn="2" data-tracks="2" title="Network and Information Security (Track 2)">NIS</abbr> <abbr data-tn="3" data-tracks="3" title="Computer Vision and Pattern Recognition (Track 3)">CVPR</abbr> <abbr data-tn="1" data-tracks="1" title="Artificial Intelligence and Machine Learning (Track 1)">AIML</abbr></p>
+                  <ul class="prog-sessions" aria-label="Parallel sessions">
+                    <li class="prog-sess" id="session-d1-2-1" data-tn="4" data-tracks="4">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D1-2.1</span><span class="prog-sess__abbr">WC</span><span class="prog-sess__track" data-tn="4" title="Track 4: Communication Systems and Networks">T4</span></p>
+                      <p class="prog-sess__title">Wireless Communications</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D1-2.1"><li>38</li><li>104</li><li>170</li><li>395</li><li>439</li><li>906</li><li>1020</li><li>1065</li><li>713</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d1-2-2" data-tn="5" data-tracks="5">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D1-2.2</span><span class="prog-sess__abbr">EMDP</span><span class="prog-sess__track" data-tn="5" title="Track 5: Electronic Devices, Materials and Photonics">T5</span></p>
+                      <p class="prog-sess__title">Electronic Materials and Device Physics</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D1-2.2"><li>112</li><li>206</li><li>633</li><li>638</li><li>844</li><li>848</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d1-2-3" data-tn="7" data-tracks="7">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D1-2.3</span><span class="prog-sess__abbr">PSOCS</span><span class="prog-sess__track" data-tn="7" title="Track 7: Power, Energy and Smart Grid Technologies">T7</span></p>
+                      <p class="prog-sess__title">Power System Operation, Control, and Stability</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D1-2.3"><li>89</li><li>121</li><li>148</li><li>488</li><li>609</li><li>650</li><li>884</li><li>909</li><li>902</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d1-2-4" data-tn="2" data-tracks="2">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D1-2.4</span><span class="prog-sess__abbr">NIS</span><span class="prog-sess__track" data-tn="2" title="Track 2: Computer Systems, Networks and Security">T2</span></p>
+                      <p class="prog-sess__title">Network and Information Security</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D1-2.4"><li>558</li><li>570</li><li>600</li><li>736</li><li>779</li><li>785</li><li>914</li><li>951</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d1-2-5" data-tn="3" data-tracks="3">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D1-2.5</span><span class="prog-sess__abbr">CVPR</span><span class="prog-sess__track" data-tn="3" title="Track 3: Signal Processing, Computer Vision and Human–Computer Interaction">T3</span></p>
+                      <p class="prog-sess__title">Computer Vision and Pattern Recognition</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D1-2.5"><li>58</li><li>64</li><li>126</li><li>456</li><li>525</li><li>727</li><li>767</li><li>860</li><li>103</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d1-2-6" data-tn="1" data-tracks="1">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D1-2.6</span><span class="prog-sess__abbr">AIML</span><span class="prog-sess__track" data-tn="1" title="Track 1: Algorithms, Artificial Intelligence and Data Science">T1</span></p>
+                      <p class="prog-sess__title">Artificial Intelligence and Machine Learning</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D1-2.6"><li>139</li><li>392</li><li>512</li><li>569</li><li>924</li><li>984</li><li>1055</li><li>519</li><li>985</li></ul>
+                    </li>
+                  </ul>
                 </div>
               </li>
               <li class="prog-item prog-item--keynote" data-cat="talks" data-start="18:30" data-end="19:30">
@@ -1377,7 +1485,40 @@
                 <div class="prog-body">
                   <div class="prog-meta"><span class="prog-tag">Oral sessions</span></div>
                   <h4 class="prog-title">Technical Oral Sessions</h4>
-                  <ul class="prog-codes" aria-label="Session codes"><li>D2-1.1</li><li>D2-1.2</li><li>D2-1.3</li><li>D2-1.4</li><li>D2-1.5</li><li>D2-1.6</li></ul>
+                  <p class="prog-summary"><span>6 parallel sessions</span> <abbr data-tn="4" data-tracks="4" title="AI and Machine Learning in Wireless Communications (Track 4)">AIML-WC</abbr> <abbr data-tn="5" data-tracks="5" title="Optical Sensors and Fiber-Optic Sensing (Track 5)">OSFS</abbr> <abbr data-tn="7" data-tracks="7" title="Energy Forecasting and Optimization (Track 7)">EFO</abbr> <abbr data-tn="2" data-tracks="2" title="AI Security and Adversarial Machine Learning (Track 2)">AIS-AML</abbr> <abbr data-tn="3" data-tracks="3" title="Digital Signal, Image, and Video Processing (Track 3)">DSVP</abbr> <abbr data-tn="8" data-tracks="8" title="AI and Machine Learning in Healthcare (Part 1) (Track 8)">AIMH-1</abbr></p>
+                  <ul class="prog-sessions" aria-label="Parallel sessions">
+                    <li class="prog-sess" id="session-d2-1-1" data-tn="4" data-tracks="4">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-1.1</span><span class="prog-sess__abbr">AIML-WC</span><span class="prog-sess__track" data-tn="4" title="Track 4: Communication Systems and Networks">T4</span></p>
+                      <p class="prog-sess__title">AI and Machine Learning in Wireless Communications</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-1.1"><li>147</li><li>462</li><li>463</li><li>474</li><li>583</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d2-1-2" data-tn="5" data-tracks="5">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-1.2</span><span class="prog-sess__abbr">OSFS</span><span class="prog-sess__track" data-tn="5" title="Track 5: Electronic Devices, Materials and Photonics">T5</span></p>
+                      <p class="prog-sess__title">Optical Sensors and Fiber-Optic Sensing</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-1.2"><li>151</li><li>505</li><li>513</li><li>815</li></ul>
+                      <p class="prog-sess__extra">Includes <a href="talks/md-selim-habib.html">Invited Talk-1: Dr. Md Selim Habib</a></p>
+                    </li>
+                    <li class="prog-sess" id="session-d2-1-3" data-tn="7" data-tracks="7">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-1.3</span><span class="prog-sess__abbr">EFO</span><span class="prog-sess__track" data-tn="7" title="Track 7: Power, Energy and Smart Grid Technologies">T7</span></p>
+                      <p class="prog-sess__title">Energy Forecasting and Optimization</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-1.3"><li>363</li><li>415</li><li>546</li><li>859</li><li>908</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d2-1-4" data-tn="2" data-tracks="2">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-1.4</span><span class="prog-sess__abbr">AIS-AML</span><span class="prog-sess__track" data-tn="2" title="Track 2: Computer Systems, Networks and Security">T2</span></p>
+                      <p class="prog-sess__title">AI Security and Adversarial Machine Learning</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-1.4"><li>174</li><li>276</li><li>596</li><li>823</li><li>988</li><li>1092</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d2-1-5" data-tn="3" data-tracks="3">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-1.5</span><span class="prog-sess__abbr">DSVP</span><span class="prog-sess__track" data-tn="3" title="Track 3: Signal Processing, Computer Vision and Human–Computer Interaction">T3</span></p>
+                      <p class="prog-sess__title">Digital Signal, Image, and Video Processing</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-1.5"><li>436</li><li>817</li><li>818</li><li>947</li><li>1013</li><li>1110</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d2-1-6" data-tn="8" data-tracks="8">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-1.6</span><span class="prog-sess__abbr">AIMH-1</span><span class="prog-sess__track" data-tn="8" title="Track 8: Robotics, Automation, Biomedical Engineering">T8</span></p>
+                      <p class="prog-sess__title">AI and Machine Learning in Healthcare (Part 1)</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-1.6"><li>239</li><li>270</li><li>467</li><li>492</li><li>573</li><li>640</li></ul>
+                    </li>
+                  </ul>
 <a class="prog-speaker" href="talks/md-selim-habib.html">
   <img src="assets/speakers/md-selim-habib.jpg" alt="" loading="lazy" decoding="async">
   <span class="prog-speaker__text"><span class="prog-speaker__kicker">Invited Talk</span><strong>Dr. Md Selim Habib</strong><em>Beyond Conventional Optical Fibers: Hollow-Core Fiber Technology for the AI Era</em></span>
@@ -1397,7 +1538,40 @@
                 <div class="prog-body">
                   <div class="prog-meta"><span class="prog-tag">Oral sessions</span></div>
                   <h4 class="prog-title">Technical Oral Sessions</h4>
-                  <ul class="prog-codes" aria-label="Session codes"><li>D2-2.1</li><li>D2-2.2</li><li>D2-2.3</li><li>D2-2.4</li><li>D2-2.5</li><li>D2-2.6</li></ul>
+                  <p class="prog-summary"><span>6 parallel sessions</span> <abbr data-tn="4" data-tracks="4" title="Optical Communication Systems and Photonics (Track 4)">OCSP</abbr> <abbr data-tn="5" data-tracks="5" title="Semiconductor Materials and Devices (Track 5)">SMD</abbr> <abbr data-tn="7" data-tracks="7" title="Smart and Microgrid Systems (Track 7)">SMS</abbr> <abbr data-tn="3" data-tracks="3" title="Natural Language Processing and Speech Technologies (Track 3)">NLPST</abbr> <abbr data-tn="8" data-tracks="8" title="Biomedical Signal and Image Processing (Track 8)">BSIP</abbr> <abbr data-tn="1" data-tracks="1 3" title="Explainable, Trustworthy, and Responsible AI (Part 2) / Natural Language Processing and Speech Technologies (Track 1 / 3)">ETRA-2 / NLPST</abbr></p>
+                  <ul class="prog-sessions" aria-label="Parallel sessions">
+                    <li class="prog-sess" id="session-d2-2-1" data-tn="4" data-tracks="4">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-2.1</span><span class="prog-sess__abbr">OCSP</span><span class="prog-sess__track" data-tn="4" title="Track 4: Communication Systems and Networks">T4</span></p>
+                      <p class="prog-sess__title">Optical Communication Systems and Photonics</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-2.1"><li>397</li><li>444</li><li>501</li><li>672</li><li>692</li><li>753</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d2-2-2" data-tn="5" data-tracks="5">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-2.2</span><span class="prog-sess__abbr">SMD</span><span class="prog-sess__track" data-tn="5" title="Track 5: Electronic Devices, Materials and Photonics">T5</span></p>
+                      <p class="prog-sess__title">Semiconductor Materials and Devices</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-2.2"><li>378</li><li>484</li><li>507</li><li>664</li><li>1085</li></ul>
+                      <p class="prog-sess__extra">Includes <a href="talks/muhammad-monirul-islam.html">Invited Talk-2: Dr. Muhammad Monirul Islam</a></p>
+                    </li>
+                    <li class="prog-sess" id="session-d2-2-3" data-tn="7" data-tracks="7">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-2.3</span><span class="prog-sess__abbr">SMS</span><span class="prog-sess__track" data-tn="7" title="Track 7: Power, Energy and Smart Grid Technologies">T7</span></p>
+                      <p class="prog-sess__title">Smart and Microgrid Systems</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-2.3"><li>35</li><li>495</li><li>516</li><li>605</li><li>645</li><li>816</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d2-2-4" data-tn="3" data-tracks="3">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-2.4</span><span class="prog-sess__abbr">NLPST</span><span class="prog-sess__track" data-tn="3" title="Track 3: Signal Processing, Computer Vision and Human–Computer Interaction">T3</span></p>
+                      <p class="prog-sess__title">Natural Language Processing and Speech Technologies</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-2.4"><li>680</li><li>685</li><li>739</li><li>744</li><li>1097</li><li>182</li><li>252</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d2-2-5" data-tn="8" data-tracks="8">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-2.5</span><span class="prog-sess__abbr">BSIP</span><span class="prog-sess__track" data-tn="8" title="Track 8: Robotics, Automation, Biomedical Engineering">T8</span></p>
+                      <p class="prog-sess__title">Biomedical Signal and Image Processing</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-2.5"><li>360</li><li>384</li><li>420</li><li>449</li><li>628</li><li>644</li><li>880</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d2-2-6" data-tn="1" data-tracks="1 3">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-2.6</span><span class="prog-sess__abbr">ETRA-2 / NLPST</span><span class="prog-sess__track" data-tn="1" title="Track 1: Algorithms, Artificial Intelligence and Data Science">T1</span><span class="prog-sess__track" data-tn="3" title="Track 3: Signal Processing, Computer Vision and Human–Computer Interaction">T3</span></p>
+                      <p class="prog-sess__title">Explainable, Trustworthy, and Responsible AI (Part 2) / Natural Language Processing and Speech Technologies</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-2.6"><li>949</li><li>1032</li><li>1054</li><li>504</li><li>1094</li><li>882</li></ul>
+                    </li>
+                  </ul>
 <a class="prog-speaker" href="talks/muhammad-monirul-islam.html">
   <img src="assets/speakers/muhammad-monirul-islam.jpg" alt="" loading="lazy" decoding="async">
   <span class="prog-speaker__text"><span class="prog-speaker__kicker">Invited Talk</span><strong>Dr. Muhammad Monirul Islam</strong><em>Next-Generation Semiconductors for Energy and Nanoelectronics: Perspectives from Metal Oxides to 2D Layered Chalcogenides</em></span>
@@ -1429,7 +1603,29 @@
                 <div class="prog-body">
                   <div class="prog-meta"><span class="prog-tag">Posters</span></div>
                   <h4 class="prog-title">Technical Poster Sessions</h4>
-                  <ul class="prog-codes" aria-label="Session codes"><li>P2.1</li><li>P2.2</li><li>P2.3</li><li>P2.4</li></ul>
+                  <p class="prog-summary"><span>4 parallel sessions</span> <abbr data-tn="1" data-tracks="1" title="Artificial Intelligence and Machine Learning (Track 1)">AIML</abbr> <abbr data-tn="2" data-tracks="2" title="Network and Information Security (Track 2)">NIS</abbr> <abbr data-tn="7" data-tracks="7" title="Power System Operation, Control, and Stability (Track 7)">PSOCS</abbr> <abbr data-tn="7" data-tracks="7" title="Power Electronic Converters and Applications (Track 7)">PECA</abbr></p>
+                  <ul class="prog-sessions" aria-label="Parallel sessions">
+                    <li class="prog-sess" id="session-p2-1" data-tn="1" data-tracks="1">
+                      <p class="prog-sess__head"><span class="prog-sess__code">P2.1</span><span class="prog-sess__abbr">AIML</span><span class="prog-sess__track" data-tn="1" title="Track 1: Algorithms, Artificial Intelligence and Data Science">T1</span></p>
+                      <p class="prog-sess__title">Artificial Intelligence and Machine Learning</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session P2.1"><li>70</li><li>246</li><li>279</li><li>735</li><li>854</li><li>904</li><li>929</li><li>1068</li><li>143</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-p2-2" data-tn="2" data-tracks="2">
+                      <p class="prog-sess__head"><span class="prog-sess__code">P2.2</span><span class="prog-sess__abbr">NIS</span><span class="prog-sess__track" data-tn="2" title="Track 2: Computer Systems, Networks and Security">T2</span></p>
+                      <p class="prog-sess__title">Network and Information Security</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session P2.2"><li>244</li><li>461</li><li>521</li><li>809</li><li>940</li><li>943</li><li>1048</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-p2-3" data-tn="7" data-tracks="7">
+                      <p class="prog-sess__head"><span class="prog-sess__code">P2.3</span><span class="prog-sess__abbr">PSOCS</span><span class="prog-sess__track" data-tn="7" title="Track 7: Power, Energy and Smart Grid Technologies">T7</span></p>
+                      <p class="prog-sess__title">Power System Operation, Control, and Stability</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session P2.3"><li>110</li><li>164</li><li>169</li><li>849</li><li>897</li><li>996</li><li>1011</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-p2-4" data-tn="7" data-tracks="7">
+                      <p class="prog-sess__head"><span class="prog-sess__code">P2.4</span><span class="prog-sess__abbr">PECA</span><span class="prog-sess__track" data-tn="7" title="Track 7: Power, Energy and Smart Grid Technologies">T7</span></p>
+                      <p class="prog-sess__title">Power Electronic Converters and Applications</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session P2.4"><li>468</li><li>616</li><li>805</li><li>851</li><li>910</li><li>1106</li></ul>
+                    </li>
+                  </ul>
                 </div>
               </li>
               <li class="prog-item prog-item--break" data-cat="breaks" data-start="15:45" data-end="16:00">
@@ -1444,7 +1640,41 @@
                 <div class="prog-body">
                   <div class="prog-meta"><span class="prog-tag">Oral sessions</span></div>
                   <h4 class="prog-title">Technical Oral Sessions</h4>
-                  <ul class="prog-codes" aria-label="Session codes"><li>D2-3.1</li><li>D2-3.2</li><li>D2-3.3</li><li>D2-3.4</li><li>D2-3.5</li><li>D2-3.6</li></ul>
+                  <p class="prog-summary"><span>6 parallel sessions</span> <abbr data-tn="4" data-tracks="4" title="RIS-Assisted Wireless Communications (Track 4)">RIS-WC</abbr> <abbr data-tn="6" data-tracks="6" title="Digital and Low-Power Integrated Circuit Design (Track 6)">DLIC</abbr> <abbr data-tn="7" data-tracks="7" title="Power Electronic Converters and Applications (Track 7)">PECA</abbr> <abbr data-tn="8" data-tracks="8" title="Biomedical Signal Processing and Computer Vision (Track 8)">BSCV</abbr> <abbr data-tn="9" data-tracks="9" title="Emerging Interdisciplinary Engineering Technologies (Track 9)">EIET</abbr> <abbr data-tn="8" data-tracks="8" title="AI and Machine Learning in Healthcare (Part 2) (Track 8)">AIMH-2</abbr></p>
+                  <ul class="prog-sessions" aria-label="Parallel sessions">
+                    <li class="prog-sess" id="session-d2-3-1" data-tn="4" data-tracks="4">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-3.1</span><span class="prog-sess__abbr">RIS-WC</span><span class="prog-sess__track" data-tn="4" title="Track 4: Communication Systems and Networks">T4</span></p>
+                      <p class="prog-sess__title">RIS-Assisted Wireless Communications</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-3.1"><li>382</li><li>396</li><li>459</li><li>752</li><li>832</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d2-3-2" data-tn="6" data-tracks="6">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-3.2</span><span class="prog-sess__abbr">DLIC</span><span class="prog-sess__track" data-tn="6" title="Track 6: VLSI, Nanotechnology and Microsystems">T6</span></p>
+                      <p class="prog-sess__title">Digital and Low-Power Integrated Circuit Design</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-3.2"><li>57</li><li>191</li><li>455</li><li>659</li><li>972</li><li>1002</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d2-3-3" data-tn="7" data-tracks="7">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-3.3</span><span class="prog-sess__abbr">PECA</span><span class="prog-sess__track" data-tn="7" title="Track 7: Power, Energy and Smart Grid Technologies">T7</span></p>
+                      <p class="prog-sess__title">Power Electronic Converters and Applications</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-3.3"><li>466</li><li>688</li><li>835</li><li>994</li></ul>
+                      <p class="prog-sess__extra">Includes <a href="talks/m-a-awal.html">Invited Talk-3: Dr. M A Awal</a></p>
+                    </li>
+                    <li class="prog-sess" id="session-d2-3-4" data-tn="8" data-tracks="8">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-3.4</span><span class="prog-sess__abbr">BSCV</span><span class="prog-sess__track" data-tn="8" title="Track 8: Robotics, Automation, Biomedical Engineering">T8</span></p>
+                      <p class="prog-sess__title">Biomedical Signal Processing and Computer Vision</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-3.4"><li>796</li><li>889</li><li>1001</li><li>1107</li><li>1117</li><li>1063</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d2-3-5" data-tn="9" data-tracks="9">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-3.5</span><span class="prog-sess__abbr">EIET</span><span class="prog-sess__track" data-tn="9" title="Track 9: Emerging and Cross-Disciplinary Technologies">T9</span></p>
+                      <p class="prog-sess__title">Emerging Interdisciplinary Engineering Technologies</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-3.5"><li>784</li><li>935</li><li>963</li><li>969</li><li>1046</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d2-3-6" data-tn="8" data-tracks="8">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D2-3.6</span><span class="prog-sess__abbr">AIMH-2</span><span class="prog-sess__track" data-tn="8" title="Track 8: Robotics, Automation, Biomedical Engineering">T8</span></p>
+                      <p class="prog-sess__title">AI and Machine Learning in Healthcare (Part 2)</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D2-3.6"><li>788</li><li>821</li><li>1116</li><li>1079</li></ul>
+                      <p class="prog-sess__extra">Includes <a href="talks/sanchita-ghose.html">Invited Talk-4: Dr. Sanchita Ghose</a></p>
+                    </li>
+                  </ul>
 <a class="prog-speaker" href="talks/m-a-awal.html">
   <img src="assets/speakers/m-a-awal.jpg" alt="" loading="lazy" decoding="async">
   <span class="prog-speaker__text"><span class="prog-speaker__kicker">Invited Talk</span><strong>Dr. M A Awal</strong><em>Towards a Power Electronics Dominated Grid: Enabling Electrification and Infrastructure for AI</em></span>
@@ -1495,7 +1725,39 @@
                 <div class="prog-body">
                   <div class="prog-meta"><span class="prog-tag">Oral sessions</span></div>
                   <h4 class="prog-title">Technical Oral Sessions</h4>
-                  <ul class="prog-codes" aria-label="Session codes"><li>D3-1.1</li><li>D3-1.2</li><li>D3-1.3</li><li>D3-1.4</li><li>D3-1.5</li><li>D3-1.6</li></ul>
+                  <p class="prog-summary"><span>6 parallel sessions</span> <abbr data-tn="7" data-tracks="7" title="Energy Storage, Power System Operation, and Optimization (Track 7)">ESPO</abbr> <abbr data-tn="7" data-tracks="7" title="Photovoltaics Systems and Solar Engineering (Track 7)">PVSE</abbr> <abbr data-tn="7" data-tracks="7" title="Renewable Energy Integration and Grid Modernization (Track 7)">REGM</abbr> <abbr data-tn="5" data-tracks="5" title="Optical Sensors and Fiber-Optic Sensing / Semiconductor Materials and Devices (Track 5)">OSFS / SMD</abbr> <abbr data-tn="8" data-tracks="8" title="Medical Imaging and Diagnostic Technologies (Track 8)">MIDT</abbr> <abbr data-tn="6" data-tracks="6" title="Analog Circuits, RF, and Embedded Systems (Track 6)">ARES</abbr></p>
+                  <ul class="prog-sessions" aria-label="Parallel sessions">
+                    <li class="prog-sess" id="session-d3-1-1" data-tn="7" data-tracks="7">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D3-1.1</span><span class="prog-sess__abbr">ESPO</span><span class="prog-sess__track" data-tn="7" title="Track 7: Power, Energy and Smart Grid Technologies">T7</span></p>
+                      <p class="prog-sess__title">Energy Storage, Power System Operation, and Optimization</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D3-1.1"><li>413</li><li>555</li><li>594</li><li>643</li><li>903</li><li>1078</li><li>941</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d3-1-2" data-tn="7" data-tracks="7">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D3-1.2</span><span class="prog-sess__abbr">PVSE</span><span class="prog-sess__track" data-tn="7" title="Track 7: Power, Energy and Smart Grid Technologies">T7</span></p>
+                      <p class="prog-sess__title">Photovoltaics Systems and Solar Engineering</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D3-1.2"><li>82</li><li>517</li><li>526</li><li>527</li><li>532</li><li>535</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d3-1-3" data-tn="7" data-tracks="7">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D3-1.3</span><span class="prog-sess__abbr">REGM</span><span class="prog-sess__track" data-tn="7" title="Track 7: Power, Energy and Smart Grid Technologies">T7</span></p>
+                      <p class="prog-sess__title">Renewable Energy Integration and Grid Modernization</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D3-1.3"><li>188</li><li>223</li><li>278</li><li>280</li><li>591</li><li>766</li><li>543</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d3-1-4" data-tn="5" data-tracks="5">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D3-1.4</span><span class="prog-sess__abbr">OSFS / SMD</span><span class="prog-sess__track" data-tn="5" title="Track 5: Electronic Devices, Materials and Photonics">T5</span></p>
+                      <p class="prog-sess__title">Optical Sensors and Fiber-Optic Sensing / Semiconductor Materials and Devices</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D3-1.4"><li>117</li><li>260</li><li>357</li><li>579</li><li>992</li><li>867</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d3-1-5" data-tn="8" data-tracks="8">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D3-1.5</span><span class="prog-sess__abbr">MIDT</span><span class="prog-sess__track" data-tn="8" title="Track 8: Robotics, Automation, Biomedical Engineering">T8</span></p>
+                      <p class="prog-sess__title">Medical Imaging and Diagnostic Technologies</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D3-1.5"><li>204</li><li>229</li><li>230</li><li>421</li><li>440</li><li>508</li><li>623</li><li>769</li></ul>
+                    </li>
+                    <li class="prog-sess" id="session-d3-1-6" data-tn="6" data-tracks="6">
+                      <p class="prog-sess__head"><span class="prog-sess__code">D3-1.6</span><span class="prog-sess__abbr">ARES</span><span class="prog-sess__track" data-tn="6" title="Track 6: VLSI, Nanotechnology and Microsystems">T6</span></p>
+                      <p class="prog-sess__title">Analog Circuits, RF, and Embedded Systems</p>
+                      <ul class="prog-papers" aria-label="Paper IDs in session D3-1.6"><li>617</li><li>652</li><li>850</li><li>993</li><li>852</li><li>856</li></ul>
+                    </li>
+                  </ul>
                 </div>
               </li>
               <li class="prog-item prog-item--competition" data-cat="sessions" data-start="09:00" data-end="13:00">
