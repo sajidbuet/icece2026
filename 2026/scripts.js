@@ -1129,3 +1129,158 @@ Email: ${email || "[Your email]"}`;
     if (e.key === "Escape" && window.parent !== window) window.parent.postMessage("icece-program-close", location.origin);
   });
 })();
+
+// -------- Venue graphics: inline SVG (follows colour mode) + zoomable viewer --------
+(() => {
+  const buttons = document.querySelectorAll("[data-venue-src]");
+  if (!buttons.length) return;
+
+  // Replace each <img> with the inline SVG so the site's light/dark variables apply.
+  const svgs = new Map();
+  const load = (btn) => {
+    const src = btn.dataset.venueSrc;
+    if (!svgs.has(src)) {
+      svgs.set(src, fetch(src).then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+        .then((text) => new DOMParser().parseFromString(text, "image/svg+xml").documentElement)
+        .then((svg) => (svg.nodeName === "svg" ? svg : Promise.reject("not svg"))));
+    }
+    return svgs.get(src);
+  };
+  const inline = (btn) => load(btn).then((svg) => {
+    const img = btn.querySelector("img");
+    const copy = document.importNode(svg, true);
+    copy.setAttribute("aria-hidden", "true");          // the button's label and the img alt describe it
+    copy.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    copy.removeAttribute("aria-labelledby");
+    if (img) img.replaceWith(copy);
+  }).catch(() => { /* keep the <img> */ });
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { io.unobserve(e.target); inline(e.target); }
+    }), { rootMargin: "400px" });
+    buttons.forEach((b) => io.observe(b));
+  } else buttons.forEach(inline);
+
+  // Viewer
+  let dlg, stage, content, help, s = 1, tx = 0, ty = 0, base = 1, lastFocus;
+  const MAX = 8;
+  const apply = () => { content.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`; };
+  const clamp = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    const cw = content.offsetWidth * s, ch = content.offsetHeight * s;
+    tx = cw <= w ? (w - cw) / 2 : Math.min(0, Math.max(w - cw, tx));
+    ty = ch <= h ? (h - ch) / 2 : Math.min(0, Math.max(h - ch, ty));
+  };
+  const fit = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    content.style.width = w + "px";
+    base = Math.min(1, h / Math.max(1, content.offsetHeight));   // whole drawing visible
+    s = base; clamp(); apply();
+  };
+  const zoomAt = (factor, x, y) => {
+    const ns = Math.min(base * MAX, Math.max(base, s * factor));
+    tx = x - (x - tx) * (ns / s);
+    ty = y - (y - ty) * (ns / s);
+    s = ns; clamp(); apply();
+  };
+  const centre = () => [stage.clientWidth / 2, stage.clientHeight / 2];
+
+  const build = () => {
+    dlg = document.createElement("dialog");
+    dlg.className = "vz";
+    dlg.innerHTML = `<div class="vz-stage"><div class="vz-content"></div></div>
+<div class="vz-tools">
+  <button type="button" data-vz="in" aria-label="Zoom in">+</button>
+  <button type="button" data-vz="out" aria-label="Zoom out">&minus;</button>
+  <button type="button" data-vz="fit" aria-label="Fit to screen">&#x2922;</button>
+  <button type="button" data-vz="close" aria-label="Close">&times;</button>
+</div>
+<p class="vz-help">Pinch, scroll or double-tap to zoom · drag to move</p>`;
+    document.body.appendChild(dlg);
+    stage = dlg.querySelector(".vz-stage");
+    content = dlg.querySelector(".vz-content");
+    help = dlg.querySelector(".vz-help");
+
+    dlg.querySelector(".vz-tools").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-vz]");
+      if (!b) return;
+      const act = b.dataset.vz;
+      if (act === "close") dlg.close();
+      else if (act === "fit") fit();
+      else zoomAt(act === "in" ? 1.6 : 1 / 1.6, ...centre());
+    });
+    dlg.addEventListener("close", () => {
+      document.documentElement.classList.remove("vz-open");
+      content.replaceChildren();
+      if (lastFocus) lastFocus.focus();
+    });
+    window.addEventListener("resize", () => { if (dlg.open) fit(); });
+
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const r = stage.getBoundingClientRect();
+      zoomAt(Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0015)), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+
+    // Pointer pan (one finger / mouse) and pinch (two fingers)
+    const pts = new Map();
+    let pinch = null, lastTap = 0;
+    const pos = (e) => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    stage.addEventListener("pointerdown", (e) => {
+      stage.setPointerCapture(e.pointerId);
+      pts.set(e.pointerId, pos(e));
+      stage.classList.add("is-dragging");
+      help.hidden = true;
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s };
+      }
+      // double tap / double click
+      if (pts.size === 1 && e.timeStamp - lastTap < 300) {
+        const [x, y] = pos(e);
+        s > base * 1.5 ? fit() : zoomAt(2.5, x, y);
+        lastTap = 0;
+      } else lastTap = e.timeStamp;
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (!pts.has(e.pointerId)) return;
+      const prev = pts.get(e.pointerId), cur = pos(e);
+      pts.set(e.pointerId, cur);
+      if (pts.size === 1) {
+        tx += cur[0] - prev[0]; ty += cur[1] - prev[1]; clamp(); apply();
+      } else if (pts.size === 2 && pinch) {
+        const [a, b] = [...pts.values()];
+        const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        // pan with the midpoint, then zoom about it
+        const pm = [(prev[0] + (a === cur ? b : a)[0]) / 2, (prev[1] + (a === cur ? b : a)[1]) / 2];
+        tx += mx - pm[0]; ty += my - pm[1];
+        zoomAt((pinch.s * d / pinch.d) / s, mx, my);
+      }
+    });
+    const up = (e) => {
+      pts.delete(e.pointerId);
+      if (pts.size < 2) pinch = null;
+      if (!pts.size) stage.classList.remove("is-dragging");
+    };
+    stage.addEventListener("pointerup", up);
+    stage.addEventListener("pointercancel", up);
+  };
+
+  const open = (btn) => load(btn).then((svg) => {
+    if (!dlg) build();
+    lastFocus = btn;
+    const copy = document.importNode(svg, true);
+    copy.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    copy.removeAttribute("aria-labelledby");
+    copy.setAttribute("aria-label", btn.getAttribute("aria-label").replace(/^Enlarge /, ""));
+    content.replaceChildren(copy);
+    dlg.setAttribute("aria-label", copy.getAttribute("aria-label"));
+    help.hidden = false;
+    document.documentElement.classList.add("vz-open");
+    dlg.showModal();
+    requestAnimationFrame(fit);
+  }).catch(() => window.open(btn.dataset.venueSrc, "_blank", "noopener"));
+
+  buttons.forEach((b) => b.addEventListener("click", () => open(b)));
+})();

@@ -5559,11 +5559,36 @@ iframe{
 #tour .tour-card__body .tour-card__credit{ margin-top: auto; padding-top: 12px; font-size: .74rem; line-height: 1.45; opacity: .85; }
 #tour .tour-card__credit a{ color: inherit; text-decoration: underline; }
 
-/* Venue map */
-#venue .venue-map{ padding: 0; overflow: hidden; }
-#venue .venue-map iframe{ display: block; width: 100%; height: 420px; border: 0; }
+/* Venue graphics (map, elevation, floor plan) */
+#venue .venue-figs{ display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px){
+  #venue .venue-figs{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #venue .venue-fig--elev{ grid-column: 1 / -1; grid-row: 2; }
+}
+@media (min-width: 1000px){
+  #venue .venue-figs{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #venue .venue-fig--elev{ grid-column: auto; grid-row: auto; }
+}
+#venue .venue-fig{ margin: 0; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+#venue .venue-fig__open{ flex: 1; display: flex; align-items: center; width: 100%; padding: 0; border: 0; background: var(--bg2); color: inherit; cursor: zoom-in; }
+#venue .venue-fig__open img, #venue .venue-fig__open svg{ display: block; width: 100%; height: auto; }
+#venue .venue-fig__open:focus-visible{ outline: 3px solid var(--brand); outline-offset: -3px; }
+#venue .venue-fig figcaption{ display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 14px; font-size: .86rem; line-height: 1.4; color: var(--muted); border-top: 1px solid var(--line); }
+#venue .venue-fig__hint{ flex: none; font-weight: 600; }
 #venue .venue-map__link{ margin: 16px 0 0; text-align: center; }
-@media (max-width: 640px){ #venue .venue-map iframe{ height: 320px; } }
+
+/* Zoom viewer for the venue graphics */
+.vz{ width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--text); overflow: hidden; }
+.vz::backdrop{ background: rgba(0,0,0,.6); }
+.vz-stage{ position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
+.vz-stage.is-dragging{ cursor: grabbing; }
+.vz-content{ position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.vz-content svg{ display: block; width: 100%; height: auto; }
+.vz-tools{ position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; display: flex; gap: 8px; z-index: 1; }
+.vz-tools button{ width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); font: 700 1.25rem/1 system-ui, sans-serif; cursor: pointer; box-shadow: var(--shadow); }
+.vz-tools button:focus-visible{ outline: 3px solid var(--brand); outline-offset: 2px; }
+.vz-help{ position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 6px 12px; border-radius: 999px; background: var(--bg2); color: var(--muted); font-size: .85rem; border: 1px solid var(--line); pointer-events: none; white-space: nowrap; }
+html.vz-open{ overflow: hidden; }
 
 /* Dr. Md Selim Habib's face is right of centre in the photo: centre it in the narrow card without enlarging */
 #speakers .speaker-card:has(a[href="talks/md-selim-habib.html"]) .speaker-card__top{ container-type: size; }
