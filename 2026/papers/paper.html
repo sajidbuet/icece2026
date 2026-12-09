@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="t1" data-mode="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Accepted paper at ICECE 2026: authors, abstract and presentation session." />
+  <title>Paper · ICECE 2026</title>
+  <link rel="canonical" href="https://icece.org.bd/2026/papers/paper.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Paper · ICECE 2026" />
+  <meta property="og:description" content="Accepted paper at ICECE 2026: authors, abstract and presentation session." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="papers.css" />
+  <link rel="preload" href="papers.json" as="fetch" crossorigin="anonymous" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-icon-180x180.png">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // Apply the saved light/dark choice before paint (same storage key as the main site).
+    try { var m = localStorage.getItem("mode"); if (m === "light" || m === "dark") document.documentElement.setAttribute("data-mode", m); } catch (e) {}
+  </script>
+</head>
+
+<body class="talk-page papers-page" data-papers-page="detail">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="ICECE 2026 home">
+      <span class="brand-text">
+        <span class="brand-title-row">
+          <span class="brand-title">ICECE 2026</span>
+          <span class="brand-date">December 10 – 12, 2026</span>
+        </span>
+        <span class="brand-location">BUET · Dhaka · Bangladesh</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="navPanel"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <div class="nav-panel" id="navPanel">
+        <div class="nav-links" id="navLinks" style="--nav-cols: 8"><a href="../index.html#about">About</a><a href="../index.html#cfp">CFP</a><a href="../index.html#tracks">Tracks</a><a href="../index.html#author">For Authors</a><a class="nav-link--more" href="../index.html#submit">Submit</a><a href="../index.html#speakers">Speakers</a><a href="../index.html#dates">Dates</a><a href="../index.html#program" class="active">Program</a><a href="../index.html#venue">Venue</a><a href="../index.html#tour">Tour</a><a href="../index.html#register">Register</a><a href="../index.html#student-project-competition">Competition</a><a class="nav-link--more" href="../index.html#sponsors">Sponsors</a><a class="nav-link--more" href="../index.html#committee">Committee</a><a class="nav-link--more" href="../index.html#prevconf">Previous</a><a href="../index.html#contact">Contact</a><div class="nav-more"><button class="nav-more-btn" type="button" aria-haspopup="true" aria-expanded="false">More <span aria-hidden="true">▾</span></button><div class="nav-more-menu"><a href="../index.html#submit">Submit</a><a href="../index.html#sponsors">Sponsors</a><a href="../index.html#committee">Committee</a><a href="../index.html#prevconf">Previous</a></div></div></div>
+
+        <div class="nav-extra">
+          <button
+            class="mode-toggle"
+            type="button"
+            data-mode-toggle
+            aria-label="Toggle color mode"
+            title="Toggle light and dark mode"
+          >
+            <span class="mode-icon" aria-hidden="true">◐</span>
+          </button>
+
+          <button
+            class="announcement-reopen"
+            type="button"
+            id="announcementReopen"
+            aria-label="Show announcements"
+            aria-controls="announcementBar"
+            aria-expanded="false"
+            title="Show announcements"
+            hidden
+          >
+            <span class="announcement-reopen-icon" aria-hidden="true">📣</span>
+          </button>
+
+          <a class="btn btn-primary btn-compact nav-submit" href="index.html"><span class="nav-submit-line">All Accepted</span> <span class="nav-submit-line">Papers</span></a>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="nav-panel is-static">
+          <div class="nav-links">
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#cfp">CFP</a>
+            <a href="../index.html#tracks">Tracks</a>
+            <a href="../index.html#dates">Dates</a>
+            <a href="../index.html#program" class="active">Program</a>
+            <a href="../index.html#venue">Venue</a>
+            <a href="../index.html#register">Register</a>
+            <a href="../index.html#sponsors">Sponsors</a>
+            <a href="../index.html#committee">Committee</a>
+            <a href="../index.html#faq">FAQ</a>
+          </div>
+        </div>
+      </noscript>
+    </nav>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <div class="announcement-bar" id="announcementBar" hidden aria-live="polite" aria-atomic="true">
+    <div class="container announcement-inner">
+      <span class="announcement-label">Notice</span>
+      <div class="announcement-viewport">
+        <div class="announcement-track" id="announcementTrack">
+          <span class="announcement-text" id="announcementText"></span>
+        </div>
+      </div>
+      <button class="announcement-close" type="button" id="announcementClose" aria-label="Dismiss announcement">×</button>
+    </div>
+  </div>
+</header>
+  <main id="main">
+    <section class="section talk-section" aria-label="Paper details">
+      <div class="container">
+        <nav class="talk-crumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">All Accepted Papers</a><span aria-hidden="true">/</span><span aria-current="page" data-pp-crumb>Paper</span>
+        </nav>
+
+        <div data-pp-detail>
+          <p class="pp-status">Loading paper…</p>
+        </div>
+        <noscript><p class="pp-status">This page needs JavaScript. The <a href="../pdf/ICECE_2026_Paper_Schedule.pdf">paper schedule (PDF)</a> lists all papers by session.</p></noscript>
+
+        <form class="card pp-jump" action="paper.html" data-pp-jump>
+          <label for="pp-jump-q">Find another paper</label>
+          <div class="pp-jump__row">
+            <input id="pp-jump-q" name="id" type="search" placeholder="Paper ID or keywords" autocomplete="off" />
+            <button class="btn btn-primary btn-compact" type="submit">Go</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-label="Footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ICECE 2026</strong>
+        <p class="muted">Hosted by Department of EEE, BUET • Dhaka, Bangladesh • December 10–12, 2026</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">All Accepted Papers</a>
+        <a href="../index.html#program">Program</a>
+        <a href="../index.html#register">Register</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top" data-to-top>
+    ↑
+  </button>
+
+  <script src="../scripts.js" defer></script>
+  <script src="papers.js" defer></script>
+
+  <!-- "More" dropdown in the header nav (same behaviour as the main page) -->
+  <script>
+    (function () {
+      var moreBox = document.querySelector("#navLinks .nav-more");
+      if (!moreBox) return;
+      var btn = moreBox.querySelector(".nav-more-btn");
+      function setOpen(open) {
+        moreBox.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+      }
+      btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!moreBox.classList.contains("open")); });
+      document.addEventListener("click", function (e) { if (!moreBox.contains(e.target)) setOpen(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+      moreBox.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    })();
+  </script>
+</body>
+</html>
+
