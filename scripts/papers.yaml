@@ -1,0 +1,11 @@
+# Settings for scripts/build_papers.py (the accepted-papers pages in 2026/papers/).
+# After changing a setting, run:  python scripts/build_papers.py
+
+# CMT export (Excel) to read, relative to the icece2026 folder. --excel on the command line overrides it.
+excel: "../CMT-Final 283 papers with author list.xlsx"
+
+# Publish paper abstracts in papers.json. The pages show them automatically when present:
+# an "Abstract" drop-down on each card in the list, and an Abstract section on each paper page.
+# If you turn this on, also mention abstracts in the descriptions of papers/index.html,
+# papers/paper.html and app.webmanifest, and bump VERSION in 2026/sw.js.
+include_abstracts: false

@@ -152,10 +152,6 @@ html.pp-program-open, html.pp-program-open body{ overflow: hidden; }
 .pp-meta{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 6px 0 0; font-size: .78rem; color: var(--muted); }
 .pp-meta .pp-track + .pp-track{ margin-left: -6px; }
 .pp-meta__sess b{ color: color-mix(in srgb, var(--tc) 78%, var(--text)); }
-.pp-card__abs{ margin-top: 4px; font-size: .86rem; border: 0; border-radius: 0; padding: 0; background: none; }
-.pp-card__abs summary{ cursor: pointer; color: var(--muted); font-size: .8rem; font-weight: 600; width: max-content; }
-.pp-card__abs summary:hover{ color: var(--text); }
-.pp-card__abs p{ margin: 6px 0 0; line-height: 1.55; max-width: 85ch; }
 .pp-card mark, .pp-card__id mark{ background: color-mix(in srgb, var(--brand) 35%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
 
 .pp-card.is-target{ animation: pp-flash 2.6s ease-out 1; }
@@ -182,11 +178,16 @@ html.pp-program-open, html.pp-program-open body{ overflow: hidden; }
 .pp-authors{ list-style: none; display: flex; flex-wrap: wrap; gap: 2px 0; margin: 0 0 8px; padding: 0; font-weight: 600; }
 .pp-authors li:not(:last-child)::after{ content: ","; margin-right: .4em; }
 .pp-authors sup, .pp-affs sup{ font-size: .68em; margin-left: 1px; color: color-mix(in srgb, var(--tc) 75%, var(--text)); }
-.pp-affs{ list-style: none; margin: 0 0 18px; padding: 0; font-size: .88rem; color: var(--muted); }
+.pp-affs{ list-style: none; margin: 0; padding: 0; font-size: .88rem; color: var(--muted); }
 .pp-affs sup{ margin: 0 4px 0 0; }
-.pp-abstract{ border-top: 1px solid var(--line); padding-top: 14px; }
+/* Abstracts: shown only when papers.json has them (include_abstracts in scripts/papers.yaml). */
+.pp-abstract{ border-top: 1px solid var(--line); padding-top: 14px; margin-top: 18px; }
 .pp-abstract h2{ margin: 0 0 8px; font-size: 1.05rem; }
 .pp-abstract p{ margin: 0 0 10px; line-height: 1.65; max-width: 78ch; }
+.pp-card__abs{ margin-top: 4px; font-size: .86rem; border: 0; border-radius: 0; padding: 0; background: none; }
+.pp-card__abs summary{ cursor: pointer; color: var(--muted); font-size: .8rem; font-weight: 600; width: max-content; }
+.pp-card__abs summary:hover{ color: var(--text); }
+.pp-card__abs p{ margin: 6px 0 0; line-height: 1.55; max-width: 85ch; }
 
 .pp-session{ padding: 18px; border-left: 4px solid var(--tc); background: color-mix(in srgb, var(--tc) 6%, var(--card)); }
 .pp-session h2{ margin: 0 0 10px; font-size: 1.05rem; }
