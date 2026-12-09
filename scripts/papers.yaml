@@ -8,4 +8,4 @@ excel: "../CMT-Final 283 papers with author list.xlsx"
 # an "Abstract" drop-down on each card in the list, and an Abstract section on each paper page.
 # If you turn this on, also mention abstracts in the descriptions of papers/index.html,
 # papers/paper.html and app.webmanifest, and bump VERSION in 2026/sw.js.
-include_abstracts: false
+include_abstracts: true
