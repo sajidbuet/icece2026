@@ -951,7 +951,9 @@ Email: ${email || "[Your email]"}`;
     e.preventDefault();
 
     // Update URL hash without default jump
-    history.pushState(null, "", hash);
+    // In the embedded program (an iframe), don't add entries to the parent's session history.
+    if (document.documentElement.classList.contains("embed-program")) history.replaceState(null, "", hash);
+    else history.pushState(null, "", hash);
 
     handleHashNavigation(hash, true);
   });
