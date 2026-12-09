@@ -385,6 +385,14 @@ spy();
     const overviewChip = chips.find((c) => c.dataset.filter === "overview");
     if (overviewChip) applyFilter(overviewChip);
 
+    // Quick links in the page header open the program with a filter already chosen.
+    document.querySelectorAll("[data-program-filter]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const chip = chips.find((c) => c.dataset.filter === link.dataset.programFilter);
+        if (chip) chip.click();
+      });
+    });
+
     // Track highlight: dim sessions of other tracks, show per-day session counts on the day tabs.
     const trackBar = document.querySelector("[data-track-filters]");
     if (trackBar) {
