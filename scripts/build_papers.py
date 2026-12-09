@@ -1,19 +1,22 @@
 """Build the ICECE 2026 paper archive data.
 
 Reads
-  - the CMT export (Excel)               -> titles, abstracts, authors
+  - scripts/papers.yaml                  -> settings (Excel path, whether to publish abstracts)
+  - the CMT export (Excel)               -> titles, authors, abstracts (if enabled)
   - the program in 2026/index.html       -> sessions, tracks, days, times, chairs
 Writes
   - 2026/papers/papers.json              -> data for papers/index.html and papers/paper.html
   - 2026/index.html                      -> each program paper ID linked to papers/paper?id=NN
 
-Only public fields are copied from the Excel file (no emails, reviewers, conflicts, files).
+Only public fields are copied from the Excel file (no emails, reviewers, conflicts, files);
+abstracts only when include_abstracts is true in the settings.
 Only accepted papers that are placed in a program session are published.
 Safe to run repeatedly.
 
 Usage (from the icece2026 folder):
     python scripts/build_papers.py
     python scripts/build_papers.py --excel "path/to/CMT export.xlsx"
+    python scripts/build_papers.py --config "path/to/settings.yaml"
 """
 import argparse
 import json
@@ -23,13 +26,29 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import openpyxl
+import yaml
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent          # icece2026/
 SITE = ROOT / "2026"
 INDEX = SITE / "index.html"
 OUT_JSON = SITE / "papers" / "papers.json"
-DEFAULT_EXCEL = ROOT.parent / "CMT-Final 283 papers with author list.xlsx"
+DEFAULT_CONFIG = ROOT / "scripts" / "papers.yaml"
+DEFAULTS = {"excel": "../CMT-Final 283 papers with author list.xlsx", "include_abstracts": False}
+
+
+def load_config(path: Path) -> dict:
+    cfg = dict(DEFAULTS)
+    if path.exists():
+        cfg.update(yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    elif path != DEFAULT_CONFIG:
+        sys.exit(f"Settings file not found: {path}")
+    unknown = set(cfg) - set(DEFAULTS)
+    if unknown:
+        sys.exit(f"Unknown setting(s) in {path.name}: {', '.join(sorted(unknown))}")
+    if not isinstance(cfg["include_abstracts"], bool):
+        sys.exit(f"include_abstracts in {path.name} must be true or false")
+    return cfg
 
 PAPERS_UL = re.compile(r'(<ul class="prog-papers"[^>]*>)(.*?)(</ul>)', re.S)
 PAPER_LI = re.compile(r'<li>\s*(?:<a [^>]*>)?\s*(\d+)\s*(?:</a>)?\s*</li>')
@@ -83,7 +102,7 @@ def parse_authors(raw: str, pid: str, warnings: list) -> list:
     return authors
 
 
-def read_excel(path: Path, warnings: list) -> dict:
+def read_excel(path: Path, warnings: list, include_abstracts: bool) -> dict:
     wb = openpyxl.load_workbook(path, read_only=True)
     ws = wb["ICECE2026"]
     rows = ws.iter_rows(values_only=True)
@@ -94,7 +113,11 @@ def read_excel(path: Path, warnings: list) -> dict:
             break
     if header is None:
         sys.exit("Could not find the 'Paper ID' header row in the Excel sheet.")
-    col = {name: header.index(name) for name in ("Paper ID", "Paper Title", "Abstract", "Authors", "Status")}
+    wanted = ["Paper ID", "Paper Title", "Authors", "Status"] + (["Abstract"] if include_abstracts else [])
+    missing = [name for name in wanted if name not in header]
+    if missing:
+        sys.exit(f"Column(s) not found in the Excel sheet: {', '.join(missing)}")
+    col = {name: header.index(name) for name in wanted}
 
     papers = {}
     for row in rows:
@@ -107,8 +130,9 @@ def read_excel(path: Path, warnings: list) -> dict:
             "id": pid,
             "title": clean(row[col["Paper Title"]]),
             "authors": parse_authors(row[col["Authors"]], pid, warnings),
-            "abstract": clean_abstract(row[col["Abstract"]]),
         }
+        if include_abstracts:
+            papers[pid]["abstract"] = clean_abstract(row[col["Abstract"]])
     return papers
 
 
@@ -191,11 +215,15 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--excel", type=Path, default=DEFAULT_EXCEL)
+    ap.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help="settings file (default: scripts/papers.yaml)")
+    ap.add_argument("--excel", type=Path, help="CMT export; overrides 'excel' in the settings file")
     args = ap.parse_args()
+    cfg = load_config(args.config)
+    excel_path = args.excel or (ROOT / cfg["excel"]).resolve()
+    print(f"Abstracts: {'included' if cfg['include_abstracts'] else 'not published'} (include_abstracts in {args.config.name})")
 
     warnings: list = []
-    excel = read_excel(args.excel, warnings)
+    excel = read_excel(excel_path, warnings, cfg["include_abstracts"])
 
     with open(INDEX, encoding="utf-8", newline="") as f:   # keep CRLF/LF as-is
         html = f.read()

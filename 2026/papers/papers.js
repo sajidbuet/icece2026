@@ -307,12 +307,13 @@
       q.focus();
     });
     window.addEventListener("hashchange", () => goToHash(true));
-    // Abstract text is added on first open, so each re-render stays light (abstracts total ~400 KB).
+    // Abstracts are only in papers.json when include_abstracts is on (scripts/papers.yaml).
+    // Their text is added on first open, so each re-render stays light.
     results.addEventListener("toggle", (e) => {
       const det = e.target;
       if (!det.open || !det.dataset.abs || det.dataset.filled) return;
       const p = d.byId.get(det.dataset.abs);
-      if (p) det.insertAdjacentHTML("beforeend", p.abstract.split("\n\n").map((x) => `<p>${esc(x)}</p>`).join(""));
+      if (p && p.abstract) det.insertAdjacentHTML("beforeend", p.abstract.split("\n\n").map((x) => `<p>${esc(x)}</p>`).join(""));
       det.dataset.filled = "1";
     }, true);
 
@@ -392,7 +393,7 @@
     canon.href = `https://icece.org.bd/2026/papers/paper?id=${encodeURIComponent(p.id)}`;
     document.head.appendChild(canon);
     const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", p.abstract.slice(0, 200));
+    if (desc) desc.setAttribute("content", (p.abstract || `${p.title} — paper ${p.id} at ICECE 2026, session ${p.session}.`).slice(0, 200));
 
     // Authors with numbered affiliations (no numbers when everyone shares one).
     const affIndex = new Map(p.affs.map((a, i) => [a, i + 1]));
@@ -415,10 +416,10 @@
     <h1 class="pp-paper__title">${esc(p.title)}</h1>
     <ul class="pp-authors">${authors}</ul>
     ${affs ? `<ul class="pp-affs">${affs}</ul>` : ""}
-    <section class="pp-abstract" aria-label="Abstract">
+    ${p.abstract ? `<section class="pp-abstract" aria-label="Abstract">
       <h2>Abstract</h2>
-      ${p.abstract ? p.abstract.split("\n\n").map((x) => `<p>${esc(x)}</p>`).join("") : '<p class="muted">Not available.</p>'}
-    </section>
+      ${p.abstract.split("\n\n").map((x) => `<p>${esc(x)}</p>`).join("")}
+    </section>` : ""}
   </article>
 
   <aside class="card pp-session" data-tn="${esc(s.tn)}" aria-label="Presentation session">
