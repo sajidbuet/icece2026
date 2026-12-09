@@ -29,10 +29,45 @@
    Wide screens: title/stats left, search right on one row; filters open full-width below. */
 .pp-top{ display: grid; gap: 12px; margin-bottom: 4px; }
 @media (min-width: 900px){
-  .pp-top{ grid-template-columns: minmax(0, auto) minmax(340px, 540px); justify-content: space-between; align-items: end; column-gap: 28px; }
+  .pp-top{ grid-template-columns: minmax(0, auto) minmax(340px, 600px); justify-content: space-between; align-items: end; column-gap: 28px; }
   .pp-filters{ grid-column: 1 / -1; }
 }
-.pp-searchbox{ padding: 6px; }
+.pp-searchbox{ padding: 6px; display: flex; gap: 6px; align-items: stretch; }
+.pp-searchbox input{ flex: 1; min-width: 0; }
+.pp-iconbtn{
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 46px; padding: 0 12px; border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--brand) 45%, var(--line));
+  background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--text);
+  font: inherit; font-size: .88rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+}
+.pp-iconbtn:hover{ background: color-mix(in srgb, var(--brand) 24%, transparent); }
+.pp-iconbtn svg{ color: var(--brand); }
+.pp-install{ padding: 0; width: 46px; }
+.pp-install[hidden]{ display: none; }
+@media (max-width: 420px){
+  .pp-progbtn span{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pp-progbtn{ padding: 0; width: 46px; }
+}
+
+/* ---------- program overlay ---------- */
+.pp-program{
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; flex-direction: column;
+  background: var(--bg);
+  animation: pp-unfold .18s ease-out;
+}
+.pp-program[hidden]{ display: none; }
+.pp-program__bar{
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad)));
+  padding-top: max(10px, env(safe-area-inset-top));
+  border-bottom: 1px solid var(--line); background: var(--bg2);
+}
+.pp-program__bar h2{ margin: 0; font-size: 1.05rem; }
+.pp-program__frame{ flex: 1; width: 100%; border: 0; background: var(--bg); }
+html.pp-program-open, html.pp-program-open body{ overflow: hidden; }
+
 .pp-searchbox input{
   width: 100%; padding: 11px 14px; border-radius: 12px; font: inherit; font-size: 1rem;
   color: var(--text); background: var(--bg2); border: 1px solid var(--line);

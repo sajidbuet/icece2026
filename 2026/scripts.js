@@ -967,3 +967,158 @@ Email: ${email || "[Your email]"}`;
     handleHashNavigation(window.location.hash, true);
   });
 })();
+
+// -------- Quick Links search: options panel (track, day, session, format, sort) --------
+// Built from the program on this page; submitting opens papers/index.html with the same URL
+// parameters the paper list understands (q, track, day, session, type, sort).
+(() => {
+  const form = document.getElementById("qlinkSearchForm");
+  const panel = document.getElementById("qlinkFilters");
+  if (!form || !panel) return;
+
+  const input = form.querySelector("input[name='q']");
+  const trackBox = panel.querySelector("[data-qf-tracks]");
+  const trackInput = panel.querySelector("[data-qf-track]");
+  const daySel = panel.querySelector("[data-qf-day]");
+  const sessSel = panel.querySelector("[data-qf-session]");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // Days from the program tabs; sessions (with papers) from the program list.
+  const panels = [...document.querySelectorAll("#program [role='tabpanel']")];
+  const days = panels.map((p, i) => {
+    const tab = document.querySelector(`[role='tab'][aria-controls='${p.id}']`);
+    const label = tab ? `${tab.querySelector(".tab-day")?.textContent.trim()} · ${tab.querySelector(".tab-date")?.textContent.trim()}` : `Day ${i + 1}`;
+    return { n: String(i + 1), label, panel: p };
+  });
+  const sessions = days.flatMap((d) =>
+    [...d.panel.querySelectorAll(".prog-sess")]
+      .filter((s) => s.querySelector(".prog-papers li"))
+      .map((s) => ({
+        day: d.n,
+        tracks: (s.dataset.tracks || s.dataset.tn || "").split(" "),
+        code: s.querySelector(".prog-sess__code")?.textContent.trim() || "",
+        abbr: s.querySelector(".prog-sess__abbr")?.textContent.trim() || "",
+      }))
+  );
+  const usedTracks = new Set(sessions.flatMap((s) => s.tracks));
+
+  trackBox.innerHTML = [...document.querySelectorAll("[data-track-filters] .prog-track[data-tn]")]
+    .filter((b) => usedTracks.has(b.dataset.tn))
+    .map((b) => `<button type="button" class="qf-track" data-tn="${esc(b.dataset.tn)}" aria-pressed="false" title="${esc(b.title)}">${b.innerHTML}</button>`)
+    .join("");
+  daySel.insertAdjacentHTML("beforeend", days.map((d) => `<option value="${d.n}">${esc(d.label)}</option>`).join(""));
+
+  const fillSessions = () => {
+    const keep = sessSel.value;
+    const list = sessions.filter((s) => (!daySel.value || s.day === daySel.value) && (!trackInput.value || s.tracks.includes(trackInput.value)));
+    sessSel.innerHTML = '<option value="">All sessions</option>' +
+      list.map((s) => `<option value="${esc(s.code)}">${esc(s.code)} · ${esc(s.abbr)}</option>`).join("");
+    sessSel.value = list.some((s) => s.code === keep) ? keep : "";
+  };
+  fillSessions();
+
+  trackBox.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tn]");
+    if (!b) return;
+    trackInput.value = trackInput.value === b.dataset.tn ? "" : b.dataset.tn;
+    trackBox.querySelectorAll("[data-tn]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.tn === trackInput.value)));
+    fillSessions();
+  });
+  daySel.addEventListener("change", fillSessions);
+
+  const hasChoice = () => [...panel.querySelectorAll("select, input")].some((el) => el.value);
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    input.setAttribute("aria-expanded", String(open));
+  };
+  input.setAttribute("aria-controls", panel.id);
+  input.setAttribute("aria-expanded", "false");
+  input.addEventListener("focus", () => setOpen(true));
+  input.addEventListener("click", () => setOpen(true));
+  panel.querySelector("[data-qf-close]").addEventListener("click", () => setOpen(false));
+  document.addEventListener("pointerdown", (e) => {
+    if (!panel.hidden && !form.contains(e.target) && !panel.contains(e.target) && !hasChoice() && !input.value) setOpen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden && (form.contains(document.activeElement) || panel.contains(document.activeElement))) {
+      setOpen(false);
+      document.activeElement.blur(); // refocusing the box would reopen the panel
+    }
+  });
+
+  // Leave out empty options so the URL stays short (q is always sent, so the list page opens its filters).
+  form.addEventListener("submit", () => {
+    panel.querySelectorAll("select, input").forEach((el) => { el.disabled = !el.value; });
+    setTimeout(() => panel.querySelectorAll("select, input").forEach((el) => { el.disabled = false; }), 0);
+  });
+})();
+
+// -------- "Add to Home Screen": install the ICECE 2026 papers app --------
+// Chrome/Edge/Samsung (Android, desktop) give an install prompt; iPhone/iPad and others get short instructions.
+(() => {
+  const base = new URL(".", document.currentScript?.src || location.href);   // /2026/
+  const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+  // Offline cache only on the live site, so local editing never serves stale files.
+  if ("serviceWorker" in navigator && location.protocol === "https:" && !isLocal) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register(new URL("sw.js", base).href, { scope: base.pathname }).catch(() => {});
+    });
+  }
+
+  const buttons = () => document.querySelectorAll("[data-install-app]");
+  const standalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const hideAll = () => buttons().forEach((b) => { b.hidden = true; });
+  if (standalone()) { hideAll(); return; }   // already running as the app
+
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; });
+  window.addEventListener("appinstalled", () => { deferred = null; hideAll(); });
+
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/.test(ua);
+  const share = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const steps = isIOS
+    ? `<ol><li>Tap the <b>Share</b> button ${share} in Safari's toolbar.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>`
+    : isAndroid
+      ? "<ol><li>Open the browser menu <b>⋮</b>.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>"
+      : "<ol><li>In Chrome or Edge, click the <b>install</b> icon in the address bar, or open the menu and choose <b>Install ICECE 2026</b>.</li><li>On a phone, open this page and use <b>Add to Home Screen</b>.</li></ol>";
+
+  const showHelp = () => {
+    let dlg = document.getElementById("installHelp");
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.id = "installHelp";
+      dlg.className = "install-help";
+      dlg.setAttribute("aria-labelledby", "installHelpTitle");
+      dlg.innerHTML = `<h2 id="installHelpTitle">Add ICECE 2026 to your home screen</h2>
+<p>Opens the accepted papers and program like an app, and keeps working offline once opened.</p>${steps}
+<form method="dialog"><button class="btn btn-primary btn-compact" type="submit">OK</button></form>`;
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });   // click on backdrop
+      document.body.appendChild(dlg);
+    }
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+  };
+
+  document.addEventListener("click", async (e) => {
+    if (!e.target.closest("[data-install-app]")) return;
+    if (deferred) {
+      deferred.prompt();
+      const { outcome } = await deferred.userChoice;
+      deferred = null;
+      if (outcome === "accepted") hideAll();
+      return;
+    }
+    showHelp();
+  });
+})();
+
+// -------- Embedded program (?embed=program): links leave the frame and open in the app window --------
+(() => {
+  if (!document.documentElement.classList.contains("embed-program")) return;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    // Keep links that already open a new tab (PDFs); everything else replaces the papers page.
+    if (a && !a.getAttribute("href").startsWith("#") && !a.target) a.target = "_top";
+  }, true);
+})();
