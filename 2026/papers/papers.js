@@ -56,7 +56,51 @@
   // =====================================================================
   // List page
   // =====================================================================
+  // ---------- Program overlay (list page): the front-page program in embedded mode ----------
+  // Opened by the Program button or #program in the URL; Close, Escape or Back closes it.
+  const initProgramOverlay = () => {
+    const box = $("#ppProgram");
+    if (!box) return;
+    const frame = box.querySelector("iframe");
+    const closeBtn = box.querySelector("[data-pp-program-close]");
+    let pushed = false, opener = null;
+
+    const show = (on) => {
+      if (on && !frame.getAttribute("src")) frame.src = frame.dataset.src;   // load on first use
+      if (on === !box.hidden) return;
+      box.hidden = !on;
+      document.documentElement.classList.toggle("pp-program-open", on);
+      if (on) closeBtn.focus({ preventScroll: true });
+      else if (opener) opener.focus({ preventScroll: true });
+    };
+    const open = (btn) => {
+      opener = btn;
+      if (location.hash !== "#program") { history.pushState(null, "", "#program"); pushed = true; }
+      show(true);
+    };
+    const close = () => {
+      if (location.hash === "#program") {
+        if (pushed) { pushed = false; history.back(); return; }          // hashchange hides it
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      show(false);
+    };
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pp-program]");
+      if (btn) open(btn);
+      else if (e.target.closest("[data-pp-program-close]")) close();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) close(); });
+    window.addEventListener("hashchange", () => {
+      if (location.hash !== "#program") pushed = false;
+      show(location.hash === "#program");
+    });
+    if (location.hash === "#program") show(true);
+  };
+
   const initList = async () => {
+    initProgramOverlay();
     const results = $("[data-pp-results]");
     const countEl = $("[data-pp-count]");
     const tracksEl = $("[data-pp-tracks]");
@@ -257,6 +301,12 @@
       if (e.key === "Escape" && !filtersActive()) { setOpen(false); q.blur(); }
     });
     setOpen(filtersActive());
+    // Arriving from the front-page search tile (?q=…, even empty): show the options and put the cursor in the box.
+    if (params.has("q") && !location.hash) {
+      setOpen(true);
+      q.focus({ preventScroll: true });
+      q.setSelectionRange(q.value.length, q.value.length);
+    }
 
     syncControls();
     render();

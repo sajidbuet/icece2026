@@ -26,10 +26,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
-<link rel="manifest" href="assets/favicon/manifest.json">
+<link rel="manifest" href="app.webmanifest">
+<meta name="apple-mobile-web-app-title" content="ICECE 2026">
 <meta name="msapplication-TileColor" content="#ffffff">
 <meta name="msapplication-TileImage" content="assets/favicon/ms-icon-144x144.png">
 <meta name="theme-color" content="#ffffff">
+<script>
+  // ?embed=program: show only the program (opened inside the All Accepted Papers page).
+  if (/[?&]embed=program\b/.test(location.search)) document.documentElement.classList.add("embed-program");
+</script>
 </head>
 
 <body>
@@ -187,15 +192,32 @@
         <span class="qlink-meta">Accepted papers &amp; abstracts</span>
       </a>
 
-      <a href="pdf/ICECE_2026_Paper_Schedule.pdf" target="_blank" rel="noopener" class="qlink">
-        <span class="qlink-title">Paper Schedule</span>
-        <span class="qlink-meta">With paper IDs (PDF)</span>
-      </a>
+      <form class="qlink qlink-search" id="qlinkSearchForm" action="papers/index.html" method="get" role="search">
+        <label class="sr-only" for="qlinkSearch">Search accepted papers</label>
+        <input id="qlinkSearch" type="search" name="q" placeholder="Search Papers..." autocomplete="off" spellcheck="false" />
+        <button class="qlink-search__btn" type="submit" aria-label="Search accepted papers">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </form>
 
-      <a href="pdf/ICECE_2026_Session_Chairs_By_Person.pdf" target="_blank" rel="noopener" class="qlink">
-        <span class="qlink-title">Session Chairs</span>
-        <span class="qlink-meta">By person (PDF)</span>
-      </a>
+      <button class="qlink qlink-install" type="button" data-install-app>
+        <span class="qlink-title"><svg class="install-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg> Add to Home Screen</span>
+        <span class="qlink-meta">Install the papers app</span>
+      </button>
+
+      <!-- Search options: opened by the search box above; built from the program by scripts.js -->
+      <div class="qlink-filters" id="qlinkFilters" role="group" aria-label="Search options" hidden>
+        <div class="qlink-filters__tracks" role="group" aria-label="Track" data-qf-tracks></div>
+        <input type="hidden" name="track" form="qlinkSearchForm" data-qf-track />
+        <label>Day <select name="day" form="qlinkSearchForm" data-qf-day><option value="">All days</option></select></label>
+        <label>Format <select name="type" form="qlinkSearchForm"><option value="">Oral &amp; poster</option><option value="oral">Oral</option><option value="poster">Poster</option></select></label>
+        <label class="qlink-filters__wide">Session <select name="session" form="qlinkSearchForm" data-qf-session><option value="">All sessions</option></select></label>
+        <label>Sort <select name="sort" form="qlinkSearchForm"><option value="">By schedule</option><option value="id">By paper ID</option><option value="title">By title</option></select></label>
+        <div class="qlink-filters__actions">
+          <button class="btn btn-ghost btn-compact" type="button" data-qf-close>Close</button>
+          <button class="btn btn-primary btn-compact" type="submit" form="qlinkSearchForm">Search</button>
+        </div>
+      </div>
 
       <a href="#program" data-program-filter="talks" class="qlink">
         <span class="qlink-title">Panels &amp; Talks</span>

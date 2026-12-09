@@ -1,0 +1,20 @@
+{
+  "id": "/2026/papers/",
+  "name": "ICECE 2026 Papers",
+  "short_name": "ICECE 2026",
+  "description": "All accepted papers of ICECE 2026 with sessions, tracks and abstracts. BUET, Dhaka, 10–12 December 2026.",
+  "start_url": "/2026/papers/",
+  "scope": "/2026/",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#0b70d8",
+  "icons": [
+    { "src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "All Accepted Papers", "url": "/2026/papers/" },
+    { "name": "Program", "url": "/2026/#program" }
+  ]
+}
