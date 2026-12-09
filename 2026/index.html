@@ -1985,8 +1985,27 @@
             ECE Building,  Bangladesh University of Engineering and Technology (BUET), Dhaka. 
           </p>
         </div>
-        <div class="venue-map card reveal">
-          <iframe src="https://www.google.com/maps?q=ECE+Building,+BUET,+Dhaka&amp;z=17&amp;output=embed" title="Google Maps: ECE Building, BUET" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <!-- Venue graphics: shown as <img> first, swapped for inline SVG by scripts.js so they follow the colour mode.
+             Click / tap opens a zoomable view. Sources: scripts/venue/*.py -->
+        <div class="venue-figs">
+          <figure class="venue-fig card reveal">
+            <button type="button" class="venue-fig__open" data-venue-src="assets/venue/map.svg" aria-label="Enlarge map of the venue">
+              <img src="assets/venue/map.svg" alt="Map of the BUET area, Palashi, Dhaka, with the ECE Building highlighted" width="1000" height="607" loading="lazy" decoding="async" />
+            </button>
+            <figcaption><span>Location: ECE Building, Palashi</span><span class="venue-fig__hint" aria-hidden="true">Zoom &#x2922;</span></figcaption>
+          </figure>
+          <figure class="venue-fig venue-fig--elev card reveal">
+            <button type="button" class="venue-fig__open" data-venue-src="assets/venue/elevation-south.svg" aria-label="Enlarge south elevation of the ECE Building">
+              <img src="assets/venue/elevation-south.svg" alt="South side of the ECE Building with the main entrance in the centre; the 6th floor of the east wing is highlighted" width="1520" height="640" loading="lazy" decoding="async" />
+            </button>
+            <figcaption><span>Enter from the south side; sessions are on the 6th floor, east wing</span><span class="venue-fig__hint" aria-hidden="true">Zoom &#x2922;</span></figcaption>
+          </figure>
+          <figure class="venue-fig card reveal">
+            <button type="button" class="venue-fig__open" data-venue-src="assets/venue/floor-plan-6.svg" aria-label="Enlarge 6th floor plan">
+              <img src="assets/venue/floor-plan-6.svg" alt="6th floor plan: session rooms EEE 625, 627, 629, 632, 633 and 634, refreshment area, lifts, stairs and fire exit" width="2080" height="1348" loading="lazy" decoding="async" />
+            </button>
+            <figcaption><span>6th floor: session rooms, lifts and stairs</span><span class="venue-fig__hint" aria-hidden="true">Zoom &#x2922;</span></figcaption>
+          </figure>
         </div>
         <p class="venue-map__link"><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=ECE+Building,+BUET,+Dhaka" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
 <!--

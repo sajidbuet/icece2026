@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2080 1348" class="venue-svg venue-svg--plan" role="img" aria-labelledby="vp-title vp-desc">
+<title id="vp-title">ECE Building, 6th floor plan</title>
+<desc id="vp-desc">Conference rooms EEE 625, 627 and 629 on the north side of the corridor; EEE 633 at the north-east end; EEE 632 and 634 on the south side, with the refreshment area between them. Gents toilets at the west end, ladies toilets at the north-east. Lifts are at the west end of the corridor; the stairs and fire exit are at the east end.</desc>
+<style>
+.venue-svg{--v-bg:var(--bg2,#fff);--v-ink:var(--text,rgba(10,12,18,.92));--v-mute:var(--muted,rgba(10,12,18,.62));--v-hi:var(--brand,#0ea97a);--v-exit:#e5531a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){.venue-svg{--v-bg:var(--bg2,#0f1420);--v-ink:var(--text,rgba(255,255,255,.92));--v-mute:var(--muted,rgba(255,255,255,.68));--v-hi:var(--brand,#7cf7c6);--v-exit:#ff8a4c}}
+:root[data-mode="light"] .venue-svg{--v-exit:#e5531a}
+:root[data-mode="dark"] .venue-svg{--v-exit:#ff8a4c}
+.vp-bg{fill:var(--v-bg)}
+.vp-floor{fill:var(--v-ink);fill-opacity:.035}
+.vp-room{fill:var(--v-ink);fill-opacity:.06;stroke:var(--v-ink);stroke-opacity:.45;stroke-width:4;stroke-linejoin:round}
+.vp-svc{fill:var(--v-ink);fill-opacity:.11;stroke:var(--v-ink);stroke-opacity:.45;stroke-width:4;stroke-linejoin:round}
+.vp-conf{fill:var(--v-hi);fill-opacity:.16;stroke:var(--v-hi);stroke-width:6;stroke-linejoin:round}
+.vp-outline{fill:none;stroke:var(--v-ink);stroke-opacity:.85;stroke-width:8;stroke-linejoin:round}
+.vp-openend{fill:none;stroke:var(--v-ink);stroke-opacity:.4;stroke-width:3;stroke-dasharray:8 8}
+.vp-col{fill:var(--v-ink);fill-opacity:.55}
+.vp-door{fill:var(--v-bg)}
+.vp-open{fill:var(--v-ink);fill-opacity:.035}
+.vp-wall{fill:none;stroke:var(--v-ink);stroke-opacity:.45;stroke-width:4;stroke-linejoin:round}
+.vp-pict{fill:var(--v-ink);fill-opacity:.8}
+.vp-k{fill:var(--v-hi);font-size:24px;font-weight:700;letter-spacing:.14em}
+.vp-n{fill:var(--v-ink);font-size:52px;font-weight:800}
+.vp-small{fill:var(--v-mute);font-size:23px;font-weight:600}
+.vp-tiny{fill:var(--v-mute);font-size:20px}
+.vp-corr{fill:var(--v-mute);font-size:22px;font-weight:600;letter-spacing:.5em}
+.vp-lift{fill:var(--v-bg);stroke:var(--v-ink);stroke-opacity:.6;stroke-width:3}
+.vp-lift-i{fill:var(--v-ink);fill-opacity:.7}
+.vp-stair{stroke:var(--v-ink);stroke-opacity:.35;stroke-width:3}
+.vp-exit{fill:var(--v-exit)}
+.vp-exit-t{fill:#fff;font-size:22px;font-weight:800;letter-spacing:.06em}
+.vp-exit-l{fill:var(--v-exit);font-size:24px;font-weight:800}
+.vp-north{fill:var(--v-ink)}
+.vp-est{fill:var(--v-ink);fill-opacity:.07;stroke:var(--v-ink);stroke-opacity:.6;stroke-width:4;stroke-dasharray:12 8;stroke-linejoin:round}
+.vp-estfloor{fill:var(--v-ink);fill-opacity:.035}
+.vp-arrow{fill:var(--v-mute)}
+.vp-note{fill:var(--v-mute);font-size:21px}
+.vp-halo{stroke:var(--v-bg);stroke-width:6;stroke-linejoin:round;paint-order:stroke}
+</style>
+<rect class="vp-bg" width="2080" height="1348"/>
+<path class="vp-floor" d="M308.0,686.4 L308.0,28.0 L492.0,28.0 L492.0,100.0 L1781.2,100.0 L1781.2,24.0 L1868.0,24.0 A54.8,54.8 0 0 1 1922.8,78.8 L1922.8,264.0 L2004.0,264.0 A56.8,56.8 0 0 1 2060.8,320.8 L2060.8,905.2 A56.8,56.8 0 0 1 2004.0,962.0 L1922.8,962.0 L1922.8,1178.4 A54.8,54.8 0 0 1 1868.0,1233.2 L1781.2,1233.2 L1781.2,1158.0 L492.0,1158.0 L492.0,1233.2 L372.0,1233.2 L372.0,686.4 L308.0,686.4 Z"/>
+<path class="vp-estfloor" d="M28.0,686.4 L308.0,686.4 L308.0,568.0 L28.0,568.0 Z"/>
+<path class="vp-estfloor" d="M208.0,1158.0 L372.0,1158.0 L372.0,686.4 L208.0,686.4 Z"/>
+<path class="vp-est" d="M64.0,686.4 L208.0,686.4 L208.0,1216.0 A60.0,60.0 0 0 1 148.0,1276.0 L124.0,1276.0 A60.0,60.0 0 0 1 64.0,1216.0 Z"/>
+<line class="vp-stair" x1="76.0" y1="804.0" x2="196.0" y2="804.0"/>
+<line class="vp-stair" x1="76.0" y1="836.0" x2="196.0" y2="836.0"/>
+<line class="vp-stair" x1="76.0" y1="868.0" x2="196.0" y2="868.0"/>
+<line class="vp-stair" x1="76.0" y1="900.0" x2="196.0" y2="900.0"/>
+<line class="vp-stair" x1="76.0" y1="932.0" x2="196.0" y2="932.0"/>
+<line class="vp-stair" x1="76.0" y1="964.0" x2="196.0" y2="964.0"/>
+<line class="vp-stair" x1="76.0" y1="996.0" x2="196.0" y2="996.0"/>
+<line class="vp-stair" x1="76.0" y1="1028.0" x2="196.0" y2="1028.0"/>
+<line class="vp-stair" x1="76.0" y1="1060.0" x2="196.0" y2="1060.0"/>
+<line class="vp-stair" x1="76.0" y1="1092.0" x2="196.0" y2="1092.0"/>
+<line class="vp-stair" x1="76.0" y1="1124.0" x2="196.0" y2="1124.0"/>
+<line class="vp-stair" x1="76.0" y1="1156.0" x2="196.0" y2="1156.0"/>
+<line class="vp-stair" x1="136.0" y1="792.0" x2="136.0" y2="1164.0"/>
+<path class="vp-svc" d="M308.0,568.0 L492.0,568.0 L492.0,28.0 L308.0,28.0 Z"/>
+<path class="vp-conf" d="M492.0,568.0 L912.0,568.0 L912.0,100.0 L492.0,100.0 Z"/>
+<path class="vp-conf" d="M912.0,568.0 L1272.0,568.0 L1272.0,100.0 L912.0,100.0 Z"/>
+<path class="vp-conf" d="M1272.0,568.0 L1634.8,568.0 L1634.8,100.0 L1272.0,100.0 Z"/>
+<path class="vp-room" d="M1634.8,568.0 L1781.2,568.0 L1781.2,100.0 L1634.8,100.0 Z"/>
+<path class="vp-svc" d="M1781.2,264.0 L1781.2,24.0 L1868.0,24.0 A54.8,54.8 0 0 1 1922.8,78.8 L1922.8,264.0 Z"/>
+<path class="vp-conf" d="M1846.2,568.0 L1846.2,264.0 L2004.0,264.0 A56.8,56.8 0 0 1 2060.8,320.8 L2060.8,568.0 Z"/>
+<path class="vp-svc" d="M372.0,1233.2 L492.0,1233.2 L492.0,686.4 L372.0,686.4 Z"/>
+<path class="vp-room" d="M492.0,1158.0 L770.8,1158.0 L770.8,686.4 L492.0,686.4 Z"/>
+<path class="vp-conf" d="M770.8,1158.0 L1058.8,1158.0 L1058.8,686.4 L770.8,686.4 Z"/>
+<path class="vp-open" d="M1058.8,1158.0 L1346.8,1158.0 L1346.8,686.4 L1058.8,686.4 Z"/>
+<path class="vp-wall" d="M1058.8,686.4 L1058.8,1158.0 L1346.8,1158.0 L1346.8,686.4"/>
+<path class="vp-conf" d="M1346.8,686.4 L1922.8,686.4 L1922.8,1178.4 A54.8,54.8 0 0 1 1868.0,1233.2 L1781.2,1233.2 L1781.2,1158.0 L1346.8,1158.0 Z"/>
+<path class="vp-svc" d="M1922.8,686.4 L2060.8,686.4 L2060.8,905.2 A56.8,56.8 0 0 1 2004.0,962.0 L1922.8,962.0 Z"/>
+<rect class="vp-col" x="755.8" y="97.0" width="30" height="30"/>
+<rect class="vp-col" x="1045.0" y="97.0" width="30" height="30"/>
+<rect class="vp-col" x="1333.0" y="97.0" width="30" height="30"/>
+<rect class="vp-col" x="1621.0" y="97.0" width="30" height="30"/>
+<rect class="vp-col" x="481.0" y="541.0" width="30" height="30"/>
+<rect class="vp-col" x="755.8" y="541.0" width="30" height="30"/>
+<rect class="vp-col" x="1045.0" y="541.0" width="30" height="30"/>
+<rect class="vp-col" x="1333.0" y="541.0" width="30" height="30"/>
+<rect class="vp-col" x="1621.0" y="541.0" width="30" height="30"/>
+<rect class="vp-col" x="1889.0" y="541.0" width="30" height="30"/>
+<rect class="vp-col" x="755.8" y="685.0" width="30" height="30"/>
+<rect class="vp-col" x="1045.0" y="685.0" width="30" height="30"/>
+<rect class="vp-col" x="1333.0" y="685.0" width="30" height="30"/>
+<rect class="vp-col" x="1621.0" y="685.0" width="30" height="30"/>
+<rect class="vp-col" x="1889.0" y="685.0" width="30" height="30"/>
+<rect class="vp-col" x="1045.0" y="1129.0" width="30" height="30"/>
+<rect class="vp-col" x="1333.0" y="1129.0" width="30" height="30"/>
+<rect class="vp-col" x="1621.0" y="1129.0" width="30" height="30"/>
+<rect class="vp-col" x="755.8" y="1129.0" width="30" height="30"/>
+<path class="vp-outline" d="M308.0,568.0 L308.0,28.0 L492.0,28.0 L492.0,100.0 L1781.2,100.0 L1781.2,24.0 L1868.0,24.0 A54.8,54.8 0 0 1 1922.8,78.8 L1922.8,264.0 L2004.0,264.0 A56.8,56.8 0 0 1 2060.8,320.8 L2060.8,905.2 A56.8,56.8 0 0 1 2004.0,962.0 L1922.8,962.0 L1922.8,1178.4 A54.8,54.8 0 0 1 1868.0,1233.2 L1781.2,1233.2 L1781.2,1158.0 L492.0,1158.0 L492.0,1233.2 L372.0,1233.2 L372.0,686.4"/>
+<path class="vp-openend" d="M28.0,686.4 L28.0,568.0"/>
+<rect class="vp-door" x="424.0" y="561.0" width="36.0" height="14"/>
+<rect class="vp-door" x="496.0" y="561.0" width="36.0" height="14"/>
+<rect class="vp-door" x="916.0" y="561.0" width="36.0" height="14"/>
+<rect class="vp-door" x="1294.0" y="561.0" width="36.0" height="14"/>
+<rect class="vp-door" x="1744.0" y="561.0" width="36.0" height="14"/>
+<rect class="vp-door" x="1854.0" y="561.0" width="36.0" height="14"/>
+<rect class="vp-door" x="1783.6" y="561.0" width="60.0" height="14"/>
+<rect class="vp-door" x="496.0" y="679.4" width="36.0" height="14"/>
+<rect class="vp-door" x="786.0" y="679.4" width="36.0" height="14"/>
+<rect class="vp-door" x="1366.0" y="679.4" width="36.0" height="14"/>
+<rect class="vp-door" x="1656.0" y="679.4" width="36.0" height="14"/>
+<rect class="vp-door" x="2022.0" y="679.4" width="36.0" height="14"/>
+<line class="vp-stair" x1="1934.0" y1="796.0" x2="2048.0" y2="796.0"/>
+<line class="vp-stair" x1="1934.0" y1="809.2" x2="2048.0" y2="809.2"/>
+<line class="vp-stair" x1="1934.0" y1="822.4" x2="2048.0" y2="822.4"/>
+<line class="vp-stair" x1="1934.0" y1="835.6" x2="2048.0" y2="835.6"/>
+<line class="vp-stair" x1="1934.0" y1="848.8" x2="2048.0" y2="848.8"/>
+<line class="vp-stair" x1="1934.0" y1="862.0" x2="2048.0" y2="862.0"/>
+<line class="vp-stair" x1="1934.0" y1="875.2" x2="2048.0" y2="875.2"/>
+<line class="vp-stair" x1="1934.0" y1="888.4" x2="2048.0" y2="888.4"/>
+<line class="vp-stair" x1="1934.0" y1="901.6" x2="2048.0" y2="901.6"/>
+<line class="vp-stair" x1="1934.0" y1="914.8" x2="2048.0" y2="914.8"/>
+<line class="vp-stair" x1="1990.8" y1="788.0" x2="1990.8" y2="928.0"/>
+<rect class="vp-lift" x="382.0" y="730.0" width="100.0" height="82.0" rx="6"/>
+<path class="vp-lift-i" d="M418.0,765.0 l14,-18 l14,18 Z M418.0,777.0 l14,18 l14,-18 Z"/>
+<rect class="vp-lift" x="382.0" y="904.0" width="100.0" height="100.0" rx="6"/>
+<path class="vp-lift-i" d="M418.0,948.0 l14,-18 l14,18 Z M418.0,960.0 l14,18 l14,-18 Z"/>
+<rect class="vp-lift" x="382.0" y="1012.0" width="100.0" height="100.0" rx="6"/>
+<path class="vp-lift-i" d="M418.0,1056.0 l14,-18 l14,18 Z M418.0,1068.0 l14,18 l14,-18 Z"/>
+<rect class="vp-lift" x="382.0" y="1120.0" width="100.0" height="96.0" rx="6"/>
+<path class="vp-lift-i" d="M418.0,1162.0 l14,-18 l14,18 Z M418.0,1174.0 l14,18 l14,-18 Z"/>
+<text class="vp-k" x="702.0" y="304.0" text-anchor="middle">ROOM</text>
+<text class="vp-n" x="702.0" y="360.0" text-anchor="middle" style="font-size:52px">EEE 625</text>
+<text class="vp-k" x="1092.0" y="304.0" text-anchor="middle">ROOM</text>
+<text class="vp-n" x="1092.0" y="360.0" text-anchor="middle" style="font-size:52px">EEE 627</text>
+<text class="vp-k" x="1453.4" y="304.0" text-anchor="middle">ROOM</text>
+<text class="vp-n" x="1453.4" y="360.0" text-anchor="middle" style="font-size:52px">EEE 629</text>
+<text class="vp-k" x="1953.6" y="386.0" text-anchor="middle">ROOM</text>
+<text class="vp-n" x="1953.6" y="442.0" text-anchor="middle" style="font-size:44px">EEE 633</text>
+<text class="vp-k" x="914.8" y="892.0" text-anchor="middle">ROOM</text>
+<text class="vp-n" x="914.8" y="948.0" text-anchor="middle" style="font-size:52px">EEE 632</text>
+<text class="vp-k" x="1634.8" y="892.0" text-anchor="middle">ROOM</text>
+<text class="vp-n" x="1634.8" y="948.0" text-anchor="middle" style="font-size:60px">EEE 634</text>
+<text class="vp-small" x="631.4" y="932.0" text-anchor="middle">IICT 630</text>
+<text class="vp-small" x="1202.8" y="932.0" text-anchor="middle" style="font-size:28px;font-weight:800">Refreshment</text>
+<text class="vp-small" transform="translate(1716.0 334.0) rotate(-90)" text-anchor="middle">EEE 631</text>
+<text class="vp-corr" x="1188.0" y="638.0" text-anchor="middle">C O R R I D O R</text>
+<path class="vp-pict" transform="translate(400.0 276.0) scale(1.2)" d="M-9,-36 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 Z M-16,-22 h32 a4,4 0 0,1 4,4 v30 a3.5,3.5 0 0,1 -7,0 v-26 h-2 v70 a4.5,4.5 0 0,1 -9,0 v-40 h-4 v40 a4.5,4.5 0 0,1 -9,0 v-70 h-2 v26 a3.5,3.5 0 0,1 -7,0 v-30 a4,4 0 0,1 4,-4 Z"/>
+<text class="vp-small" x="400.0" y="376.0" text-anchor="middle">Gents</text>
+<path class="vp-pict" transform="translate(1852.0 124.0) scale(0.95)" d="M-9,-36 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 Z M-12,-22 h24 a4,4 0 0,1 4,3 l8,28 a3.5,3.5 0 0,1 -6.7,2 l-7,-24 h-1.5 l12,42 h-10 v23 a4,4 0 0,1 -8,0 v-23 h-4 v23 a4,4 0 0,1 -8,0 v-23 h-10 l12,-42 h-1.5 l-7,24 a3.5,3.5 0 0,1 -6.7,-2 l8,-28 a4,4 0 0,1 4,-3 Z"/>
+<text class="vp-small" x="1852.0" y="216.0" text-anchor="middle">Ladies</text>
+<text class="vp-small" x="432.0" y="1272.0" text-anchor="middle" font-weight="800">LIFTS</text>
+<text class="vp-small vp-halo" x="136.0" y="936.0" text-anchor="middle" font-weight="800">MAIN</text>
+<text class="vp-small vp-halo" x="136.0" y="976.0" text-anchor="middle" font-weight="800">STAIRS</text>
+<text class="vp-note" x="136.0" y="1332.0" text-anchor="middle">(position estimated)</text>
+<text class="vp-small" transform="translate(290.0 924.0) rotate(-90)" text-anchor="middle">LIFT LOBBY</text>
+<path class="vp-arrow" d="M32.0,627.2 l22,-13 v26 Z"/>
+<text class="vp-note" x="60.0" y="638.0" text-anchor="start">To central block &amp; main entrance</text>
+<g transform="translate(1990.8 824.0)"><rect class="vp-exit" x="-56" y="-21" width="112" height="42" rx="8"/><text class="vp-exit-t" x="0" y="8" text-anchor="middle">EXIT</text></g>
+<text class="vp-exit-l" x="2060.8" y="1012.0" text-anchor="end">STAIRS</text>
+<text class="vp-exit-l" x="2060.8" y="1056.0" text-anchor="end">FIRE EXIT</text>
+<g class="vp-north" transform="translate(596.0 1260.0)"><path d="M0,-34 L14,8 L0,1 L-14,8 Z"/><text x="0" y="34" text-anchor="middle" font-size="22" font-weight="800">N</text></g>
+<text class="vp-small" x="644.0" y="1282.0" text-anchor="start" style="font-size:28px">6th floor · ECE Building, BUET</text>
+<rect class="vp-conf" x="1268.0" y="1260.0" width="42" height="32" rx="4"/>
+<text class="vp-small" x="1344.0" y="1286.0" text-anchor="start">Conference session rooms</text>
+</svg>
