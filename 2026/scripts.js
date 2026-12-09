@@ -442,6 +442,29 @@ spy();
       program.querySelectorAll("[role='tab']").forEach((t) => t.setAttribute("aria-selected", String(t.getAttribute("aria-controls") === todayPanel.id)));
       program.querySelectorAll("[role='tabpanel']").forEach((p) => { p.hidden = p !== todayPanel; });
     }
+
+    // Links to one session (#session-…, used by the paper pages): open its day in the detailed view
+    // and flash the session. Runs before the generic hash scroll, which then scrolls to it.
+    const revealSession = () => {
+      if (!/^#session-[\w-]+$/.test(location.hash)) return;
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target || !program.contains(target)) return;
+      const panel = target.closest("[role='tabpanel']");
+      if (panel && panel.hidden) {
+        program.querySelectorAll("[role='tab']").forEach((t) => t.setAttribute("aria-selected", String(t.getAttribute("aria-controls") === panel.id)));
+        program.querySelectorAll("[role='tabpanel']").forEach((p) => { p.hidden = p !== panel; });
+      }
+      const item = target.closest(".prog-item");
+      if (program.dataset.view === "overview" || (item && item.hidden)) {
+        const allChip = chips.find((c) => c.dataset.filter === "all");
+        if (allChip) applyFilter(allChip);
+      }
+      target.classList.remove("is-target");
+      void target.offsetWidth; // restart the flash animation
+      target.classList.add("is-target");
+    };
+    revealSession();
+    window.addEventListener("hashchange", revealSession);
   }
 
 
@@ -862,6 +885,11 @@ Email: ${email || "[Your email]"}`;
     });
   };
 
+  // "#178" (paper archive) is not a valid CSS selector, so look ids up directly.
+  const findHashTarget = (hash) => {
+    try { return document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return null; }
+  };
+
   const openTargetAccordion = (target) => {
     if (!target) return false;
 
@@ -884,7 +912,7 @@ Email: ${email || "[Your email]"}`;
   const handleHashNavigation = (hash, smooth = true) => {
     if (!hash || hash === "#") return;
 
-    const target = document.querySelector(hash);
+    const target = findHashTarget(hash);
     if (!target) return;
 
     // If target is or is inside an accordion, open it first
@@ -916,7 +944,7 @@ Email: ${email || "[Your email]"}`;
     const hash = link.getAttribute("href");
     if (!hash || hash === "#") return;
 
-    const target = document.querySelector(hash);
+    const target = findHashTarget(hash);
     if (!target) return;
 
     e.preventDefault();
