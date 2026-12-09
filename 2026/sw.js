@@ -4,7 +4,7 @@
      scripts never get out of step after a deploy), cached copy when offline.
    - Images: cached copy first, refreshed in the background.
    Bump VERSION when the list of core files changes. */
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE = `icece2026-${VERSION}`;
 const CORE = [
   "./",
