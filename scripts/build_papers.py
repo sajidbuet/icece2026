@@ -189,6 +189,9 @@ def read_program(html: str) -> tuple[dict, list, list]:
                     "anchor": s.get("id", ""),
                     "papers": ids,
                 })
+                room = text(s.select_one(".prog-sess__room"))
+                if room:
+                    sessions[-1]["room"] = room
     return tracks, days, sessions
 
 
