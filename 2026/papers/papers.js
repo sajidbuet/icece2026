@@ -65,8 +65,16 @@
     const closeBtn = box.querySelector("[data-pp-program-close]");
     let pushed = false, opener = null;
 
+    // Load (or reload, if a stray Back emptied it) the program without adding a history entry:
+    // on iOS, setting iframe.src pushes onto the shared session history, and the overlay's
+    // history.back() then navigates the frame to a blank page instead of leaving #program.
+    const loadFrame = () => {
+      let blank = true;
+      try { blank = frame.contentWindow.location.href === "about:blank"; } catch (_) { blank = false; }
+      if (blank) frame.contentWindow.location.replace(new URL(frame.dataset.src, location.href).href);
+    };
     const show = (on) => {
-      if (on && !frame.getAttribute("src")) frame.src = frame.dataset.src;   // load on first use
+      if (on) loadFrame();
       if (on === !box.hidden) return;
       box.hidden = !on;
       document.documentElement.classList.toggle("pp-program-open", on);
@@ -82,7 +90,16 @@
     };
     const close = () => {
       if (location.hash === "#program") {
-        if (pushed) { pushed = false; history.back(); return; }          // hashchange hides it
+        if (pushed) {
+          pushed = false; history.back();                                // hashchange hides it
+          // Safety net: if Back was absorbed by the frame's own history, close anyway.
+          setTimeout(() => {
+            if (box.hidden) return;
+            if (location.hash === "#program") history.replaceState(null, "", location.pathname + location.search);
+            show(false);
+          }, 400);
+          return;
+        }
         history.replaceState(null, "", location.pathname + location.search);
       }
       show(false);
