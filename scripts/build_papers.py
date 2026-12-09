@@ -5,7 +5,7 @@ Reads
   - the program in 2026/index.html       -> sessions, tracks, days, times, chairs
 Writes
   - 2026/papers/papers.json              -> data for papers/index.html and papers/paper.html
-  - 2026/index.html                      -> each program paper ID linked to papers/paper.html?id=NN
+  - 2026/index.html                      -> each program paper ID linked to papers/paper?id=NN
 
 Only public fields are copied from the Excel file (no emails, reviewers, conflicts, files).
 Only accepted papers that are placed in a program session are published.
@@ -176,7 +176,7 @@ def link_program(html: str, known: set) -> tuple[str, list, list]:
         pid = m.group(1)
         if pid in known:
             linked.append(pid)
-            return f'<li><a href="papers/paper.html?id={pid}">{pid}</a></li>'
+            return f'<li><a href="papers/paper?id={pid}">{pid}</a></li>'
         unlinked.append(pid)
         return f"<li>{pid}</li>"
 

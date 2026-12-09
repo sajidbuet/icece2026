@@ -1,14 +1,15 @@
 /* ICECE 2026 app (installed from "Add to Home Screen"): keeps the paper list, paper pages and
    program usable offline at the venue.
-   - Pages and papers.json: network first (always fresh when online), cached copy when offline.
-   - CSS, JS, images: cached copy first, refreshed in the background.
+   - Pages, papers.json, CSS and JS: network first (always fresh when online, so pages and their
+     scripts never get out of step after a deploy), cached copy when offline.
+   - Images: cached copy first, refreshed in the background.
    Bump VERSION when the list of core files changes. */
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `icece2026-${VERSION}`;
 const CORE = [
   "./",
   "./papers/",
-  "./papers/paper.html",
+  "./papers/paper",
   "./papers/papers.json",
   "./papers/papers.css",
   "./papers/papers.js",
@@ -69,7 +70,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin || !url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
 
-  const networkFirst = req.mode === "navigate" || url.pathname.endsWith(".json") || url.pathname.endsWith(".html");
+  const networkFirst = req.mode === "navigate" || /\.(json|html|js|css|webmanifest)$/.test(url.pathname);
   if (networkFirst) {
     event.respondWith((async () => {
       try {

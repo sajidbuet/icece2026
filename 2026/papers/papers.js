@@ -8,7 +8,7 @@
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const norm = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const norm = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();   // fold accents
   const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -49,7 +49,7 @@
     return day ? `${day.label} · ${day.short}` : "";
   };
   const typeLabel = (s) => (s.type === "poster" ? "Poster" : "Oral");
-  const programLink = (s) => `../index.html#${encodeURIComponent(s.anchor)}`;
+  const programLink = (s) => `../#${encodeURIComponent(s.anchor)}`;
   const failMessage = (err) =>
     `<p class="pp-status">Could not load the paper data (${esc(err.message)}). Please reload the page, or see the <a href="../pdf/ICECE_2026_Paper_Schedule.pdf">paper schedule (PDF)</a>.</p>`;
 
@@ -70,6 +70,8 @@
       if (on === !box.hidden) return;
       box.hidden = !on;
       document.documentElement.classList.toggle("pp-program-open", on);
+      // Keyboard and screen readers stay inside the overlay while it is open.
+      document.querySelectorAll("body > :not(#ppProgram):not(script)").forEach((el) => { el.inert = on; });
       if (on) closeBtn.focus({ preventScroll: true });
       else if (opener) opener.focus({ preventScroll: true });
     };
@@ -92,6 +94,10 @@
       else if (e.target.closest("[data-pp-program-close]")) close();
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) close(); });
+    // Escape pressed inside the program frame (sent by scripts.js in embedded mode).
+    window.addEventListener("message", (e) => {
+      if (e.origin === location.origin && e.data === "icece-program-close" && !box.hidden) close();
+    });
     window.addEventListener("hashchange", () => {
       if (location.hash !== "#program") pushed = false;
       show(location.hash === "#program");
@@ -102,25 +108,27 @@
   const initList = async () => {
     initProgramOverlay();
     const results = $("[data-pp-results]");
-    const countEl = $("[data-pp-count]");
     const tracksEl = $("[data-pp-tracks]");
     const q = $("#pp-q"), daySel = $("#pp-day"), sessSel = $("#pp-session"), typeSel = $("#pp-type"), sortSel = $("#pp-sort");
 
     let d;
     try { d = await load(); } catch (err) { results.innerHTML = failMessage(err); return; }
 
+    // URL parameters; unknown values fall back to "all" rather than leaving a blank control.
     const params = new URLSearchParams(location.search);
+    const pick = (k, ok, dflt = "") => { const v = params.get(k) || ""; return ok(v) ? v : dflt; };
     const state = {
       q: params.get("q") || "",
-      day: params.get("day") || "",
-      track: params.get("track") || "",
-      session: params.get("session") || "",
-      type: params.get("type") || "",
-      sort: params.get("sort") || "schedule",
+      day: pick("day", (v) => d.days.some((x) => String(x.n) === v)),
+      track: pick("track", (v) => v in d.tracks),
+      session: pick("session", (v) => d.sessionMap.has(v)),
+      type: pick("type", (v) => v === "oral" || v === "poster"),
+      sort: pick("sort", (v) => v === "id" || v === "title", "schedule"),
     };
 
     $("[data-pp-intro]").innerHTML =
-      `<span><b>${d.papers.length}</b> accepted papers</span><span><b>${d.sessions.length}</b> technical sessions</span><span><b>${d.days.length}</b> days</span>`;
+      `<span aria-live="polite" data-pp-count><b>${d.papers.length}</b> accepted papers</span><span><b>${d.sessions.length}</b> technical sessions</span><span><b>${d.days.length}</b> days</span>`;
+    const countEl = $("[data-pp-count]");
     const gen = new Date(d.generated);
     if (!isNaN(gen)) $("[data-pp-updated]").textContent = `Data updated ${gen.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.`;
 
@@ -179,7 +187,7 @@
 
     const card = (p, t, grouped) => {
       const s = p.s;
-      const href = `paper.html?id=${encodeURIComponent(p.id)}`;
+      const href = `paper?id=${encodeURIComponent(p.id)}`;
       // Grouped by session: the session header already says where and when.
       const meta = grouped
         ? ""
@@ -192,7 +200,7 @@
     <p class="pp-card__authors">${p.authors.map((a) => highlight(a.name, t)).join(", ")}</p>
     ${p.affs.length ? `<p class="pp-card__affs">${p.affs.map((a) => highlight(a, t)).join(" · ")}</p>` : ""}
     ${meta ? `<p class="pp-meta">${meta}</p>` : ""}
-    ${p.abstract ? `<details class="pp-card__abs"><summary>Abstract</summary>${p.abstract.split("\n\n").map((x) => `<p>${esc(x)}</p>`).join("")}</details>` : ""}
+    ${p.abstract ? `<details class="pp-card__abs" data-abs="${esc(p.id)}"><summary>Abstract</summary></details>` : ""}
   </div>
 </article>`;
     };
@@ -209,9 +217,10 @@
       if (state.sort === "id") list = [...list].sort((a, b) => Number(a.id) - Number(b.id));
       else if (state.sort === "title") list = [...list].sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }));
 
-      countEl.textContent = list.length === d.papers.length
-        ? `Showing all ${list.length} papers`
-        : `Showing ${list.length} of ${d.papers.length} papers`;
+      // "273 accepted papers", or "27 of 273 accepted papers" while searching/filtering.
+      countEl.innerHTML = list.length === d.papers.length
+        ? `<b>${d.papers.length}</b> accepted papers`
+        : `<b>${list.length}</b> of ${d.papers.length} accepted papers`;
 
       if (!list.length) {
         results.innerHTML = '<p class="pp-status">No papers match these filters. <button type="button" class="pp-linkbtn" data-pp-clear>Clear all filters</button></p>';
@@ -238,7 +247,8 @@
 
     // #NN: scroll to that paper (clearing filters that hide it) and flash it.
     const goToHash = (smooth) => {
-      const id = decodeURIComponent(location.hash.slice(1));
+      let id = "";
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }   // malformed hash
       if (!/^\d+$/.test(id) || !d.byId.has(id)) return;
       if (!document.getElementById(id)) {
         Object.assign(state, { q: "", day: "", track: "", session: "", type: "" });
@@ -248,8 +258,11 @@
       }
       const el = document.getElementById(id);
       if (!el) return;
-      // "instant" overrides the site-wide `scroll-behavior: smooth` on first load.
-      el.scrollIntoView({ behavior: smooth ? "smooth" : "instant", block: "start" });
+      // Below the sticky header (its height differs on phone and desktop). "instant" overrides the
+      // site-wide `scroll-behavior: smooth` on first load.
+      const header = document.querySelector(".site-header");
+      const top = el.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 12;
+      window.scrollTo({ top: Math.max(0, top), behavior: smooth ? "smooth" : "instant" });
       el.classList.remove("is-target");
       void el.offsetWidth;
       el.classList.add("is-target");
@@ -277,6 +290,14 @@
       q.focus();
     });
     window.addEventListener("hashchange", () => goToHash(true));
+    // Abstract text is added on first open, so each re-render stays light (abstracts total ~400 KB).
+    results.addEventListener("toggle", (e) => {
+      const det = e.target;
+      if (!det.open || !det.dataset.abs || det.dataset.filled) return;
+      const p = d.byId.get(det.dataset.abs);
+      if (p) det.insertAdjacentHTML("beforeend", p.abstract.split("\n\n").map((x) => `<p>${esc(x)}</p>`).join(""));
+      det.dataset.filled = "1";
+    }, true);
 
     // Filters stay folded away until the search box is used, or while any filter is active.
     const tools = $(".pp-tools");
@@ -304,8 +325,10 @@
     // Arriving from the front-page search tile (?q=…, even empty): show the options and put the cursor in the box.
     if (params.has("q") && !location.hash) {
       setOpen(true);
-      q.focus({ preventScroll: true });
-      q.setSelectionRange(q.value.length, q.value.length);
+      if (window.matchMedia("(pointer: fine)").matches) {   // desktop only: on phones focus opens the keyboard
+        q.focus({ preventScroll: true });
+        q.setSelectionRange(q.value.length, q.value.length);
+      }
     }
 
     syncControls();
@@ -319,7 +342,6 @@
   // =====================================================================
   const initDetail = async () => {
     const root = $("[data-pp-detail]");
-    const crumb = $("[data-pp-crumb]");
     const jump = $("[data-pp-jump]");
     const id = (new URLSearchParams(location.search).get("id") || "").trim().replace(/^#/, "");
 
@@ -328,8 +350,8 @@
       const v = $("#pp-jump-q").value.trim().replace(/^#/, "");
       if (!v) return;
       location.href = /^\d+$/.test(v) && (!data || data.byId.has(v))
-        ? `paper.html?id=${encodeURIComponent(v)}`
-        : `index.html?q=${encodeURIComponent(v)}`;
+        ? `paper?id=${encodeURIComponent(v)}`
+        : `./?q=${encodeURIComponent(v)}`;
     });
 
     let data;
@@ -338,18 +360,20 @@
     const p = d.byId.get(id);
 
     if (!p) {
-      crumb.textContent = "Not found";
       document.title = "Paper not found · ICECE 2026";
       root.innerHTML = `<div class="card pp-notfound">
   <h1>Paper not found</h1>
-  <p>${id ? `There is no published paper with ID <b>${esc(id)}</b>.` : "No paper ID was given."} Browse <a href="index.html">all accepted papers</a> or search below.</p>
+  <p>${id ? `There is no published paper with ID <b>${esc(id)}</b>.` : "No paper ID was given."} Browse <a href="./">all accepted papers</a> or search below.</p>
 </div>`;
       return;
     }
 
     const s = p.s;
-    crumb.textContent = `Paper ${p.id}`;
     document.title = `${p.title} · Paper ${p.id} · ICECE 2026`;
+    const canon = document.createElement("link");
+    canon.rel = "canonical";
+    canon.href = `https://icece.org.bd/2026/papers/paper?id=${encodeURIComponent(p.id)}`;
+    document.head.appendChild(canon);
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", p.abstract.slice(0, 200));
 
@@ -365,7 +389,7 @@
     const sessPapers = s.papers.map((pid) => d.byId.get(pid)).filter(Boolean);
     const prev = d.papers[p.rank - 1], next = d.papers[p.rank + 1];
     const pagerLink = (q, cls, label) => q
-      ? `<a class="talk-pager__link ${cls}" href="paper.html?id=${encodeURIComponent(q.id)}"><span>${label}</span><strong>${esc(q.id)} · ${esc(q.title)}</strong></a>`
+      ? `<a class="talk-pager__link ${cls}" href="paper?id=${encodeURIComponent(q.id)}"><span>${label}</span><strong>${esc(q.id)} · ${esc(q.title)}</strong></a>`
       : "<span></span>";
 
     root.innerHTML = `<div class="pp-detail">
@@ -395,7 +419,7 @@
     <ol class="pp-sesslist">
       ${sessPapers.map((q) => q === p
         ? `<li class="is-current" aria-current="page"><span class="pp-sesslist__id">${esc(q.id)}</span><span>${esc(q.title)}</span></li>`
-        : `<li><a href="paper.html?id=${encodeURIComponent(q.id)}"><span class="pp-sesslist__id">${esc(q.id)}</span><span>${esc(q.title)}</span></a></li>`).join("")}
+        : `<li><a href="paper?id=${encodeURIComponent(q.id)}"><span class="pp-sesslist__id">${esc(q.id)}</span><span>${esc(q.title)}</span></a></li>`).join("")}
     </ol>
   </aside>
 </div>
@@ -404,7 +428,7 @@
   ${pagerLink(prev, "", "← Previous in schedule")}
   ${pagerLink(next, "talk-pager__link--next", "Next in schedule →")}
 </nav>
-<p class="pp-back"><a href="index.html#${encodeURIComponent(p.id)}">← Back to all accepted papers</a></p>`;
+<p class="pp-back"><a href="./#${encodeURIComponent(p.id)}">← Back to all accepted papers</a></p>`;
   };
 
   (page === "list" ? initList : initDetail)();
