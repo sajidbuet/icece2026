@@ -694,7 +694,8 @@ Email: ${email || "[Your email]"}`;
 
 (function () {
   const hero = document.querySelector("[data-hero-slider]");
-  if (!hero) return;
+  // Embedded program (?embed=program): the hero is hidden, so don't run (or load) the slideshow.
+  if (!hero || document.documentElement.classList.contains("embed-program")) return;
 
   const slides = Array.from(hero.querySelectorAll(".hero-slide"));
   const dotsWrap = hero.querySelector(".hero-dots");
@@ -1121,4 +1122,8 @@ Email: ${email || "[Your email]"}`;
     // Keep links that already open a new tab (PDFs); everything else replaces the papers page.
     if (a && !a.getAttribute("href").startsWith("#") && !a.target) a.target = "_top";
   }, true);
+  // Escape inside the frame closes the overlay in the papers page.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && window.parent !== window) window.parent.postMessage("icece-program-close", location.origin);
+  });
 })();

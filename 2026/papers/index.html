@@ -77,7 +77,7 @@
             <span class="announcement-reopen-icon" aria-hidden="true">📣</span>
           </button>
 
-          <a class="btn btn-primary btn-compact nav-submit" href="index.html"><span class="nav-submit-line">All Accepted</span> <span class="nav-submit-line">Papers</span></a>
+          <a class="btn btn-primary btn-compact nav-submit" href="./"><span class="nav-submit-line">All Accepted</span> <span class="nav-submit-line">Papers</span></a>
         </div>
       </div>
 
@@ -117,10 +117,6 @@
   <main id="main">
     <section class="section talk-section" aria-label="All accepted papers">
       <div class="container">
-        <nav class="talk-crumbs" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#program">Program</a><span aria-hidden="true">/</span><span aria-current="page">All Accepted Papers</span>
-        </nav>
-
         <div class="pp-top pp-tools">
           <header class="pp-head">
             <h1>All Accepted Papers</h1>
@@ -147,8 +143,6 @@
           </div>
         </div>
 
-        <p class="pp-count" aria-live="polite" data-pp-count></p>
-
         <div class="pp-results" data-pp-results>
           <p class="pp-status">Loading papers…</p>
         </div>
@@ -161,11 +155,12 @@
 
   <!-- Conference program, shown over this page (front-page program in embedded mode) -->
   <div class="pp-program" id="ppProgram" role="dialog" aria-modal="true" aria-labelledby="ppProgramTitle" hidden>
-    <div class="pp-program__bar">
-      <h2 id="ppProgramTitle">Conference Program</h2>
-      <button class="btn btn-ghost btn-compact" type="button" data-pp-program-close>Close</button>
-    </div>
-    <iframe class="pp-program__frame" title="ICECE 2026 conference program" data-src="../index.html?embed=program"></iframe>
+    <h2 class="pp-sr" id="ppProgramTitle">Conference Program</h2>
+    <!-- Floats at the right of the "Technical Program" heading and stays there while the program scrolls -->
+    <button class="btn btn-ghost btn-compact pp-program__close" type="button" data-pp-program-close>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Close
+    </button>
+    <iframe class="pp-program__frame" title="ICECE 2026 conference program" data-src="../?embed=program"></iframe>
   </div>
 
   <footer class="footer" aria-label="Footer">
@@ -176,7 +171,7 @@
       </div>
       <div class="footer-links">
         <a href="../index.html">Home</a>
-        <a href="index.html">All Accepted Papers</a>
+        <a href="./">All Accepted Papers</a>
         <a href="../index.html#program">Program</a>
         <a href="../index.html#register">Register</a>
         <a href="../index.html#contact">Contact</a>
