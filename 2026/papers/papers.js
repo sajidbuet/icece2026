@@ -225,7 +225,7 @@
     const sessionHead = (s, n) => `<header class="pp-group__head" data-tn="${esc(s.tn)}">
   <p class="pp-group__line">${trackBadges(d, s)}<a class="pp-group__code" href="${programLink(s)}" title="Show this session in the program">${esc(s.code)}</a><span class="pp-group__abbr">${esc(s.abbr)}</span><span class="pp-type pp-type--${s.type}">${typeLabel(s)}</span></p>
   <h2 class="pp-group__title">${esc(s.title)}</h2>
-  <p class="pp-group__when">${esc(dayText(d, s))} · ${esc(s.time)}${s.chairs.length ? " · " + s.chairs.map((c) => `${esc(c.role)}: ${esc(c.names)}`).join("; ") : ""}${n !== s.papers.length ? ` · ${n} of ${s.papers.length} papers shown` : ""}</p>
+  <p class="pp-group__when">${esc(dayText(d, s))} · ${esc(s.time)}${s.room ? " · " + esc(s.room) : ""}${s.chairs.length ? " · " + s.chairs.map((c) => `${esc(c.role)}: ${esc(c.names)}`).join("; ") : ""}${n !== s.papers.length ? ` · ${n} of ${s.papers.length} papers shown` : ""}</p>
 </header>`;
 
     const render = () => {
@@ -428,6 +428,7 @@
       <dt>Track</dt><dd>${s.tracks.map((tn) => `<span class="pp-track" data-tn="${esc(tn)}">T${esc(tn)}</span> ${esc(d.tracks[tn]?.name || "")}`).join("<br>")}</dd>
       <dt>Date</dt><dd>${esc(day ? day.title : s.date)}</dd>
       <dt>Time</dt><dd>${esc(s.time)}</dd>
+      ${s.room ? `<dt>Room</dt><dd>${esc(s.room)}</dd>` : ""}
       <dt>Format</dt><dd>${s.type === "poster" ? "Poster session" : "Oral session"}</dd>
       ${s.chairs.map((c) => `<dt>${esc(c.role)}</dt><dd>${esc(c.names)}</dd>`).join("")}
     </dl>

@@ -5004,12 +5004,13 @@ iframe{
 /* =========================================================
    Speakers – cards link to per-talk detail pages (talks/*.html)
    ========================================================= */
-a.speaker-card{
+.speaker-card{
+  position: relative;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
 }
-a.speaker-card:focus-visible{
+.speaker-card:has(.speaker-card__more:focus-visible){
   outline: 2px solid var(--brand2);
   outline-offset: 3px;
 }
@@ -5025,7 +5026,7 @@ a.speaker-card:focus-visible{
 #speakers .speaker-card__more span{
   transition: transform .2s var(--ease);
 }
-#speakers a.speaker-card:hover .speaker-card__more span{
+#speakers .speaker-card:hover .speaker-card__more span{
   transform: translateX(3px);
 }
 
@@ -5565,8 +5566,8 @@ a.speaker-card:focus-visible{
 @media (max-width: 640px){ #venue .venue-map iframe{ height: 320px; } }
 
 /* Dr. Md Selim Habib's face is right of centre in the photo: centre it in the narrow card without enlarging */
-#speakers a[href="talks/md-selim-habib.html"] .speaker-card__top{ container-type: size; }
-#speakers a[href="talks/md-selim-habib.html"] .speaker-card__photo{
+#speakers .speaker-card:has(a[href="talks/md-selim-habib.html"]) .speaker-card__top{ container-type: size; }
+#speakers .speaker-card:has(a[href="talks/md-selim-habib.html"]) .speaker-card__photo{
   object-position: max(min(0px, 100cqw - 88.17cqh), min(0px, 50cqw - 53.5cqh)) 20%;
 }
 
@@ -5608,3 +5609,28 @@ html.embed-program body > :not(main):not(script):not(dialog){ display: none !imp
 html.embed-program #main > :not(#program){ display: none !important; }
 html.embed-program #program{ padding-top: 18px; }
 html.embed-program #program .reveal{ opacity: 1; transform: none; }
+
+/* Talk schedule and join link */
+.talk-when{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: 14px 32px; margin-top: var(--gap); padding: clamp(16px, 2.4vw, 24px); }
+.talk-when--zoom{ grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+.talk-when p{ margin: 0; font-weight: 600; line-height: 1.4; }
+.talk-when span{ display: block; margin-bottom: 2px; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand2); }
+.talk-when .btn{ margin-left: 0; }
+@media (max-width: 760px){ .talk-when, .talk-when--zoom{ grid-template-columns: 1fr; } .talk-when .btn{ justify-self: start; } }
+#program .prog-talkmeta{ margin: 6px 0 0; font-size: .8rem; color: var(--muted); }
+#program .prog-talkmeta a{ font-weight: 700; color: var(--brand2); }
+#program [data-view="overview"] .prog-talkmeta{ flex: 0 0 auto; margin: 0; font-size: .82rem; white-space: nowrap; }
+@media (max-width: 640px){ #program [data-view="overview"] .prog-talkmeta{ white-space: normal; flex-basis: 100%; } }
+
+/* Speaker cards: whole card stays clickable through the "Read abstract" link; the Zoom button sits above it */
+#speakers .speaker-card__more::after{ content: ""; position: absolute; inset: 0; z-index: 1; }
+#speakers .speaker-card__when{ margin: 8px 0 0; font-size: .85rem; font-weight: 600; color: var(--muted); }
+#speakers .speaker-card__foot{ display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 10px; }
+#speakers .speaker-card__foot .speaker-card__more{ margin-top: 0; }
+#speakers .speaker-card__join{ position: relative; z-index: 2; padding: 6px 14px; font-size: .85rem; }
+
+/* Rooms */
+#program .prog-sess__head{ flex-wrap: wrap; }
+#program .prog-sess__room{ font-weight: 700; font-size: .74rem; letter-spacing: .02em; padding: 0 7px; border-radius: 999px; color: var(--text); border: 1px solid var(--line); background: color-mix(in srgb, var(--card2) 70%, transparent); }
+.talk-when--venue{ grid-template-columns: 1.15fr 1.35fr .8fr 1fr; }
+@media (max-width: 760px){ .talk-when--venue{ grid-template-columns: 1fr; } }
