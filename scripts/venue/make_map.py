@@ -61,7 +61,7 @@ out = []
 a = out.append
 a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" class="venue-svg venue-svg--map" role="img" aria-labelledby="vm-title vm-desc">')
 a('<title id="vm-title">Map: ECE Building, BUET, Dhaka</title>')
-a('<desc id="vm-desc">Street map of the BUET campus area in Palashi, Dhaka, with the ECE Building (conference venue) highlighted.</desc>')
+a('<desc id="vm-desc">Street map of the BUET campus area in Palashi, Dhaka, with the ECE Building (conference venue) highlighted and an arrow marking the campus entry from Polashi Road.</desc>')
 a("""<style>
 .venue-svg{--v-bg:var(--bg2,#fff);--v-ink:var(--text,rgba(10,12,18,.92));--v-mute:var(--muted,rgba(10,12,18,.62));--v-line:var(--line,rgba(10,12,18,.12));--v-hi:var(--brand,#0ea97a);--v-hi2:var(--brand2,#2f6bff);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 @media (prefers-color-scheme:dark){.venue-svg{--v-bg:var(--bg2,#0f1420);--v-ink:var(--text,rgba(255,255,255,.92));--v-mute:var(--muted,rgba(255,255,255,.68));--v-line:var(--line,rgba(255,255,255,.12));--v-hi:var(--brand,#7cf7c6);--v-hi2:var(--brand2,#8bb7ff)}}
@@ -78,8 +78,9 @@ a("""<style>
 .vm-pulse{fill:none;stroke:var(--v-hi);stroke-width:2;stroke-opacity:.5}
 .vm-road{fill:var(--v-mute);font-size:10.5px;font-weight:600;letter-spacing:.03em}
 .vm-place{fill:var(--v-mute);font-size:12.5px}
-.vm-venue{fill:var(--v-ink);font-size:20px;font-weight:800}
-.vm-venue-sub{fill:var(--v-hi);font-size:13px;font-weight:700;letter-spacing:.06em}
+.vm-venue{fill:var(--v-bg);font-size:15.5px;font-weight:800;letter-spacing:.02em}
+.vm-entry{fill:var(--v-hi);stroke:var(--v-bg);stroke-width:2;stroke-linejoin:round;paint-order:stroke}
+.vm-entry-t{fill:var(--v-hi);font-size:12px;font-weight:800}
 .vm-halo{stroke:var(--v-bg);stroke-width:4;stroke-linejoin:round;paint-order:stroke}
 .vm-attr{fill:var(--v-mute);font-size:10.5px}
 .vm-north{fill:var(--v-ink)}
@@ -138,8 +139,12 @@ if rb:
     print("roundabout", round(rx), round(ry))
 lbl(23.72655, 90.39205, "BUET", "vm-place", 0, 0)
 a('<text class="vm-place vm-halo" x="427" y="186" text-anchor="middle" font-weight="700">Palashi</text>')  # crossing at (427,215) in this view
-a(f'<text class="vm-venue vm-halo" x="{cx:.1f}" y="{cy + 56:.1f}" text-anchor="middle">ECE Building</text>')
-a(f'<text class="vm-venue-sub vm-halo" x="{cx:.1f}" y="{cy + 74:.1f}" text-anchor="middle">ICECE 2026 · 6TH FLOOR</text>')
+a(f'<text class="vm-venue" x="{cx:.1f}" y="{cy + 5.5:.1f}" text-anchor="middle">ECE Building</text>')
+# Campus entry: from Polashi Road, west along the internal service road that meets it beside the ECE Building
+# (OSM service way ending on Polashi Road at map y ~312.4)
+EY = 312.4
+a(f'<path class="vm-entry" d="M452,{EY - 4} H410 V{EY - 10} L392,{EY} L410,{EY + 10} V{EY + 4} H452 Z"/>')
+a(f'<text class="vm-entry-t vm-halo" x="455" y="{EY + 4}">Campus entry</text>')
 # North arrow
 a(f'<g class="vm-north" transform="translate({WIDTH - 40} 44)"><path d="M0,-22 L9,6 L0,1 L-9,6 Z"/><text x="0" y="22" text-anchor="middle" font-size="13" font-weight="700">N</text></g>')
 a(f'<text class="vm-attr vm-halo" x="{WIDTH - 10}" y="{HEIGHT - 10}" text-anchor="end">Map data © OpenStreetMap contributors (ODbL)</text>')
