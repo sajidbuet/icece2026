@@ -5252,8 +5252,17 @@ iframe{
     box-shadow: none;
   }
   /* 1fr (not minmax(0,1fr)) so a long link list grows and the panel scrolls instead of overlapping Submit */
-  body > .nav-panel{ background: var(--bg2); grid-template-rows: auto 1fr auto; }
-  body > .nav-panel .nav-extra{ align-self: end; }
+  /* "All Accepted Papers" sits right under the menu header, above the links */
+  body > .nav-panel{ background: var(--bg2); grid-template-rows: auto auto 1fr; }
+  body > .nav-panel .nav-panel-head{ order: 0; }
+  body > .nav-panel .nav-extra{
+    order: 1;
+    align-self: start;
+    padding: 0 0 14px;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  body > .nav-panel .nav-links{ order: 2; }
 }
 
 /* Mobile menu: calmer type size, and mark the current section with colour + a side bar

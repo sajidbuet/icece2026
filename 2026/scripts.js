@@ -468,7 +468,8 @@ spy();
   }
 
 
-  // -------- Dismissible announcement banner --------
+  // -------- Dismissible announcement banner (disabled for now) --------
+  /*
   const announcementBar = document.getElementById("announcementBar");
   const announcementText = document.getElementById("announcementText");
   const announcementTrack = document.getElementById("announcementTrack");
@@ -657,6 +658,7 @@ spy();
     announcementClose.addEventListener("click", hideAnnouncement);
     announcementReopen.addEventListener("click", showAnnouncement);
   }
+  */
 
   // Contact form -> open user's email client (no backend)
 const contact = document.getElementById("contactForm");
