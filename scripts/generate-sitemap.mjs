@@ -6,7 +6,7 @@ const OUTPUT_FILE = path.join(REPO_ROOT, "sitemap.xml");
 const SITE_ORIGIN = "https://icece.org.bd";
 
 // folders to include in sitemap
-const SITE_SECTIONS = ["2026", "2024"];
+const SITE_SECTIONS = ["2028", "2026", "2024"];
 
 // exclude non-public or utility pages if needed
 const EXCLUDED_FILES = new Set([

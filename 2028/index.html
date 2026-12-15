@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ICECE 2028 — 15th International Conference on Electrical and Computer Engineering</title>
+  <meta name="description" content="ICECE 2028 — 15th International Conference on Electrical and Computer Engineering, organized by the Department of EEE, BUET. Coming soon." />
+  <link rel="canonical" href="https://icece.org.bd/2028/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ICECE 2028 — Coming Soon" />
+  <meta property="og:description" content="15th International Conference on Electrical and Computer Engineering · BUET, Dhaka, Bangladesh." />
+  <meta property="og:url" content="https://icece.org.bd/2028/" />
+  <meta property="og:image" content="https://icece.org.bd/2026/assets/hero/hero.webp" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/2026/assets/favicon/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/2026/assets/favicon/apple-icon-180x180.png" />
+  <meta name="theme-color" content="#070a10" />
+  <style>
+    :root{
+      --bg:#070a10; --bg2:#0d1320; --text:rgba(255,255,255,.94); --muted:rgba(255,255,255,.66);
+      --line:rgba(255,255,255,.12); --glass:rgba(15,20,32,.55);
+      --brand:#7cf7c6; --brand2:#8bb7ff; --brand3:#c79bff;
+      --ease:cubic-bezier(.2,.8,.2,1);
+    }
+    *{ box-sizing:border-box; }
+    html,body{ min-height:100%; }
+    body{
+      margin:0; display:flex; flex-direction:column; min-height:100vh; overflow-x:hidden;
+      font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color:var(--text); background:var(--bg);
+    }
+
+    /* ---------- Background layers ---------- */
+    .bg{ position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+    .bg-photo{
+      position:absolute; inset:-4%;
+      background:url("/2026/assets/hero/hero.webp") center/cover no-repeat;
+      filter:saturate(.7) blur(2px); opacity:.22; transform:scale(1.04);
+      animation:drift 40s ease-in-out infinite alternate;
+    }
+    .bg-shade{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse at 50% 40%, rgba(7,10,16,.35), rgba(7,10,16,.92) 70%),
+        linear-gradient(180deg, rgba(7,10,16,.4), var(--bg) 92%);
+    }
+    .orb{ position:absolute; border-radius:50%; filter:blur(80px); opacity:.55; mix-blend-mode:screen; }
+    .orb-1{ width:46vmax; height:46vmax; left:-14vmax; top:-16vmax; background:var(--brand); opacity:.28; animation:float1 22s ease-in-out infinite; }
+    .orb-2{ width:42vmax; height:42vmax; right:-14vmax; bottom:-18vmax; background:var(--brand2); opacity:.32; animation:float2 26s ease-in-out infinite; }
+    .orb-3{ width:26vmax; height:26vmax; right:12vw; top:6vh; background:var(--brand3); opacity:.18; animation:float1 30s ease-in-out infinite reverse; }
+    .grid{
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size:56px 56px;
+      -webkit-mask-image:radial-gradient(ellipse at 50% 45%, #000 10%, transparent 70%);
+              mask-image:radial-gradient(ellipse at 50% 45%, #000 10%, transparent 70%);
+      animation:gridpan 18s linear infinite;
+    }
+    #net{ position:absolute; inset:0; width:100%; height:100%; opacity:.7; }
+
+    @keyframes drift{ to{ transform:scale(1.12) translate(-1.5%, -1%); } }
+    @keyframes float1{ 50%{ transform:translate(6vmax, 5vmax) scale(1.08); } }
+    @keyframes float2{ 50%{ transform:translate(-6vmax, -4vmax) scale(1.1); } }
+    @keyframes gridpan{ to{ background-position:56px 56px, 56px 56px; } }
+
+    /* ---------- Layout ---------- */
+    main{ flex:1; display:grid; place-items:center; padding:clamp(20px, 4vh, 48px) 20px clamp(12px, 2vh, 24px); }
+    .stage{ width:min(860px, 100%); text-align:center; }
+
+    .reveal{ opacity:0; transform:translateY(18px); animation:rise .9s var(--ease) forwards; }
+    .d1{ animation-delay:.05s } .d2{ animation-delay:.18s } .d3{ animation-delay:.32s }
+    .d4{ animation-delay:.46s } .d5{ animation-delay:.6s } .d6{ animation-delay:.74s }
+    @keyframes rise{ to{ opacity:1; transform:none; } }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 16px 8px 12px; border-radius:999px;
+      font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+      border:1px solid var(--line); background:var(--glass);
+      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    }
+    .pulse{ position:relative; width:9px; height:9px; border-radius:50%; background:var(--brand); flex:none; }
+    .pulse::after{
+      content:""; position:absolute; inset:0; border-radius:50%; background:var(--brand);
+      animation:ping 1.8s var(--ease) infinite;
+    }
+    @keyframes ping{ to{ transform:scale(3); opacity:0; } }
+
+    h1{
+      margin:clamp(16px, 2.6vh, 26px) 0 0; line-height:1; letter-spacing:-.045em; font-weight:900;
+      font-size:clamp(44px, min(8.5vw, 11vh), 104px);
+      white-space:nowrap;
+    }
+    h1 .word{ display:inline-block; }
+    h1 .year{
+      position:relative; display:inline-block;
+      background:linear-gradient(100deg, var(--brand) 0%, var(--brand2) 35%, var(--brand3) 55%, var(--brand2) 75%, var(--brand) 100%);
+      background-size:250% 100%;
+      -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+      animation:sheen 7s linear infinite;
+      filter:drop-shadow(0 10px 40px rgba(124,247,198,.18));
+    }
+    @keyframes sheen{ to{ background-position:-250% 0; } }
+
+    .soon{
+      display:inline-flex; align-items:center; gap:14px; margin:clamp(10px, 1.6vh, 16px) 0 clamp(12px, 2vh, 20px);
+      font-size:clamp(14px, 2vw, 16px); font-weight:800; letter-spacing:.42em; text-transform:uppercase; color:var(--text);
+    }
+    .soon::before, .soon::after{
+      content:""; width:clamp(28px, 7vw, 64px); height:1px;
+      background:linear-gradient(90deg, transparent, var(--brand2));
+    }
+    .soon::after{ transform:scaleX(-1); }
+
+    .lead{ margin:0 auto; max-width:56ch; color:var(--muted); font-size:clamp(16px, 2vw, 18px); line-height:1.65; }
+    .lead strong{ color:var(--text); font-weight:700; }
+
+    /* ---------- Milestone cards ---------- */
+    .milestones{
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px;
+      margin:clamp(20px, 3.4vh, 34px) auto 0; max-width:720px; text-align:left;
+    }
+    .ms{
+      position:relative; padding:18px 18px 16px; border-radius:18px;
+      border:1px solid var(--line); background:var(--glass);
+      backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+      overflow:hidden; transition:transform .35s var(--ease), border-color .35s var(--ease);
+    }
+    .ms::before{
+      content:""; position:absolute; inset:0 0 auto 0; height:2px;
+      background:linear-gradient(90deg, var(--brand), var(--brand2), var(--brand3));
+      opacity:.8;
+    }
+    .ms:hover{ transform:translateY(-3px); border-color:color-mix(in srgb, var(--brand2) 45%, var(--line)); }
+    .ms-num{ font-size:12px; font-weight:800; letter-spacing:.12em; color:var(--brand); }
+    .ms-title{ display:block; margin:6px 0 4px; font-size:16px; font-weight:800; }
+    .ms-meta{ font-size:13px; color:var(--muted); }
+
+    /* ---------- Org + actions ---------- */
+    .org{
+      display:inline-flex; align-items:center; gap:16px; margin:clamp(20px, 3.4vh, 34px) auto 0;
+      padding:12px 20px; border-radius:18px; border:1px solid var(--line); background:var(--glass);
+      backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+      text-decoration:none; color:var(--muted); transition:border-color .3s var(--ease);
+    }
+    .org:hover{ border-color:color-mix(in srgb, var(--brand) 45%, var(--line)); }
+    .org span{ font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .org img{ height:46px; width:auto; display:block; }
+
+    .actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:clamp(16px, 2.6vh, 26px); }
+    .btn{
+      position:relative; display:inline-flex; align-items:center; gap:10px; min-height:50px; padding:0 22px;
+      border-radius:14px; font-weight:700; font-size:15px; text-decoration:none; color:var(--text);
+      border:1px solid var(--line); background:var(--glass);
+      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      transition:transform .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    .btn:hover{ transform:translateY(-2px); border-color:color-mix(in srgb, var(--brand2) 55%, var(--line)); box-shadow:0 14px 34px rgba(139,183,255,.16); }
+    .btn-primary{
+      color:#061018; border-color:transparent;
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow:0 16px 38px rgba(124,247,198,.2);
+    }
+    .btn-primary:hover{ box-shadow:0 18px 44px rgba(124,247,198,.32); }
+    .btn:focus-visible, .org:focus-visible{ outline:2px solid var(--brand2); outline-offset:3px; }
+
+    footer{ padding:clamp(10px, 2vh, 20px) 20px clamp(12px, 2.4vh, 24px); text-align:center; font-size:13px; color:var(--muted); }
+    footer a{ color:inherit; text-underline-offset:3px; }
+
+    /* Desktop: the whole page fits in one screen, no scroll */
+    @media (min-width:641px){
+      body{ height:100vh; height:100dvh; min-height:0; overflow:hidden; }
+    }
+    @media (min-width:641px) and (max-height:760px){
+      .pill{ padding:6px 14px 6px 10px; font-size:11px; }
+      .lead{ font-size:15px; line-height:1.55; }
+      .ms{ padding:12px 14px 10px; }
+      .ms-title{ font-size:15px; margin:4px 0 2px; }
+      .org{ padding:8px 16px; }
+      .org img{ height:36px; }
+      .btn{ min-height:44px; }
+    }
+    @media (min-width:641px) and (max-height:620px){
+      body{ height:auto; min-height:100vh; overflow:visible; }
+    }
+
+    @media (max-width:640px){
+      h1{ white-space:normal; }
+      .milestones{ grid-template-columns:1fr; }
+      .soon{ letter-spacing:.3em; }
+      .org{ flex-direction:column; gap:8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *, *::before, *::after{ animation:none !important; transition:none !important; }
+      .reveal{ opacity:1; transform:none; }
+      #net{ display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-photo"></div>
+    <div class="bg-shade"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid"></div>
+    <canvas id="net"></canvas>
+  </div>
+
+  <main>
+    <div class="stage">
+      <span class="pill reveal d1"><span class="pulse" aria-hidden="true"></span>15th International Conference on Electrical and Computer Engineering</span>
+
+      <h1 class="reveal d2">
+        <span class="word">ICECE</span>
+        <span class="word year">2028</span>
+      </h1>
+
+      <div class="soon reveal d3">Coming soon</div>
+
+      <p class="lead reveal d3">
+        Organized biennially since 2001 by the <strong>Department of EEE, BUET</strong>,
+        ICECE returns in 2028. Dates, call for papers and other details will be announced here.
+      </p>
+
+      <div class="milestones reveal d4" aria-label="Upcoming announcements">
+        <div class="ms">
+          <span class="ms-num">01</span>
+          <span class="ms-title">Call for Papers</span>
+          <span class="ms-meta">To be announced</span>
+        </div>
+        <div class="ms">
+          <span class="ms-num">02</span>
+          <span class="ms-title">Important Dates</span>
+          <span class="ms-meta">To be announced</span>
+        </div>
+        <div class="ms">
+          <span class="ms-num">03</span>
+          <span class="ms-title">Conference</span>
+          <span class="ms-meta">BUET, Dhaka, Bangladesh</span>
+        </div>
+      </div>
+
+      <a class="org reveal d5" href="https://eee.buet.ac.bd/" target="_blank" rel="noreferrer noopener" aria-label="Organized by the Department of EEE, BUET">
+        <span>Organized by</span>
+        <img src="/2026/assets/logos/buet-eee-white.svg" alt="Department of EEE, BUET" />
+      </a>
+
+      <div class="actions reveal d6">
+        <a class="btn btn-primary" href="/2026/"><span aria-hidden="true">←</span> ICECE 2026</a>
+        <a class="btn" href="/2024/">ICECE 2024</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Department of EEE, BUET · Dhaka, Bangladesh ·
+    Website designed by <a href="https://www.sajid.bd" target="_blank" rel="noopener noreferrer">Dr. Sajid Muhaimin Choudhury</a>
+  </footer>
+
+  <script>
+    // Drifting node network (circuit/network motif). Skipped when reduced motion is requested.
+    (function () {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const c = document.getElementById("net");
+      const ctx = c.getContext("2d");
+      let w, h, dpr, pts = [], raf = 0;
+      const LINK = 140;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = c.clientWidth; h = c.clientHeight;
+        c.width = w * dpr; c.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = Math.round(Math.min(90, (w * h) / 16000));
+        pts = Array.from({ length: n }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28,
+          r: Math.random() * 1.4 + .6
+        }));
+      }
+
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+        }
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i];
+          for (let j = i + 1; j < pts.length; j++) {
+            const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
+            if (d < LINK) {
+              ctx.strokeStyle = `rgba(139,183,255,${(1 - d / LINK) * .22})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+          ctx.fillStyle = "rgba(124,247,198,.75)";
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+        }
+        raf = requestAnimationFrame(frame);
+      }
+
+      resize();
+      frame();
+      addEventListener("resize", () => { cancelAnimationFrame(raf); resize(); frame(); });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) cancelAnimationFrame(raf); else { cancelAnimationFrame(raf); frame(); }
+      });
+    })();
+  </script>
+</body>
+</html>

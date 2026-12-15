@@ -5668,3 +5668,51 @@ html.embed-program #program .reveal{ opacity: 1; transform: none; }
 #program .prog-sess__room{ font-weight: 700; font-size: .74rem; letter-spacing: .02em; padding: 0 7px; border-radius: 999px; color: var(--text); border: 1px solid var(--line); background: color-mix(in srgb, var(--card2) 70%, transparent); }
 .talk-when--venue{ grid-template-columns: 1.15fr 1.35fr .8fr 1fr; }
 @media (max-width: 760px){ .talk-when--venue{ grid-template-columns: 1fr; } }
+
+/* ============ Post-conference notice in hero (ICECE 2026 concluded) ============ */
+.hero-finale{
+  position: relative;
+  max-width: 640px;
+  margin: 0 0 22px;
+  padding: 16px 18px 16px 22px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--brand) 38%, var(--line));
+  background: color-mix(in srgb, var(--bg2) 78%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 16px 34px rgba(0,0,0,.10);
+}
+.hero-finale::before{
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  border-radius: 18px 0 0 18px;
+  background: linear-gradient(180deg, var(--brand), var(--brand2));
+}
+.hero-finale-label{
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.hero-finale p{
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--text) 90%, var(--muted));
+}
+.hero-finale strong{ color: var(--text); }
+.hero-meta + .hero-finale{ margin-top: -8px; }
+
+@media (min-width: 981px) and (max-height: 920px){
+  .hero-meta{ margin-bottom: calc(18px * var(--hero-fit-scale, 1)); }
+  .hero-finale{ padding: 12px 16px 12px 20px; margin-bottom: 16px; }
+  .hero-finale p{ font-size: 14.5px; line-height: 1.45; }
+}
+@media (max-width: 640px){
+  .hero-finale p{ font-size: 15px; }
+}
